@@ -625,6 +625,11 @@ export const useStore = create<StudioStore>()(
     {
       name: 'k9x-studiox-session',
       storage: createJSONStorage(() => localStorage),
+      // The persisted theme must reach the page too: toggleTheme() sets data-theme, but a reload
+      // in light mode used to come back with the store saying 'light' and the page still dark.
+      onRehydrateStorage: () => (state) => {
+        if (state?.theme) document.documentElement.setAttribute('data-theme', state.theme);
+      },
       // Persist canvas/project/import state so a refresh doesn't lose work
       // (reported bug: "if I refresh the page, everything disappears").
       // Excluded deliberately:

@@ -699,6 +699,14 @@ html, body, #root {
 [data-theme="light"] .watermark-url { color: #c8c8dc; }
 [data-theme="light"] .bottom-content { color: #8888b8; background: #fafafe; }
 [data-theme="light"] .gen-overlay { background: rgba(240,240,248,0.85); }
+[data-theme="light"] .react-flow__controls button { background: #ffffff !important; border: 1px solid #e2dfd8 !important; color: #33373d !important; }
+[data-theme="light"] .react-flow__controls button:hover { background: #f3f1ec !important; }
+/* Floating canvas buttons carry inline dark styles; on the light canvas they become white chips. */
+[data-theme="light"] .canvas-float { background: #ffffff !important; border: 1px solid #e2dfd8 !important; box-shadow: 0 1px 3px rgba(23,25,28,0.08); }
+[data-theme="light"] .canvas-float--regen { color: #1f7a4f !important; }
+[data-theme="light"] .canvas-float--docs { color: #5f656e !important; }
+[data-theme="light"] .canvas-float--scaffold { color: #a14f00 !important; }
+[data-theme="light"] .canvas-reset-btn { background: #ffffff; border-color: #e2dfd8; color: #5f656e; }
 [data-theme="light"] .connection-toast { background: #fff4f4; border-color: #ef444466; color: #c53030; }
 
 /* ── Studio: Pane layout ─────────────────────────────────────── */

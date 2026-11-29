@@ -17,6 +17,7 @@ import { K9Node } from '../nodes/K9Node';
 import type { PaletteComponent, NodeData, CanvasLayer } from '../types';
 import { VALID_TARGETS, RULE_HINT } from '../rules';
 import { computeLayerVisibleIds, computeColumnBands } from '../canvasLayers';
+import { canvasPalette } from '../canvasTheme';
 
 const NODE_TYPES = { k9node: K9Node };
 
@@ -43,7 +44,8 @@ const LAYER_TABS: { id: CanvasLayer; label: string }[] = [
 ];
 
 export function Canvas({ generating }: CanvasProps) {
-  const { nodes, edges, onNodesChange, onEdgesChange, onConnect, addNode, setSelectedNode, canvasLayer, setCanvasLayer } = useStore();
+  const { nodes, edges, onNodesChange, onEdgesChange, onConnect, addNode, setSelectedNode, canvasLayer, setCanvasLayer, theme } = useStore();
+  const pal = canvasPalette(theme);
   const [rejected, setRejected] = useState<string | null>(null);
   const [contextMenu, setContextMenu] = useState<ContextMenu | null>(null);
   const [exporting, setExporting] = useState(false);
@@ -77,7 +79,7 @@ export function Canvas({ generating }: CanvasProps) {
     if (!el) return;
     setExporting(true);
     try {
-      const dataUrl = await toJpeg(el, { quality: 0.95, backgroundColor: '#1e1e2e', pixelRatio: 2 });
+      const dataUrl = await toJpeg(el, { quality: 0.95, backgroundColor: pal.bg, pixelRatio: 2 });
       const a = document.createElement('a');
       a.href = dataUrl;
       a.download = `k9x-canvas-${canvasLayer}-${Date.now()}.jpg`;
@@ -420,6 +422,7 @@ export function Canvas({ generating }: CanvasProps) {
       onClick={() => contextMenu && setContextMenu(null)}
     >
       <ReactFlow
+        style={{ background: pal.bg }}
         nodes={displayNodes}
         edges={displayEdges}
         nodeTypes={NODE_TYPES}
@@ -455,11 +458,11 @@ export function Canvas({ generating }: CanvasProps) {
         }}
         proOptions={{ hideAttribution: true }}
       >
-        <Background variant={BackgroundVariant.Dots} gap={20} size={1} color="#2a2a3a" />
+        <Background variant={pal.gridVariant === 'lines' ? BackgroundVariant.Lines : BackgroundVariant.Dots} gap={pal.gridGap} size={1} lineWidth={1} color={pal.grid} />
         <ColumnBands bands={columnBands} />
-        <Controls style={{ background: '#1e1e2e', border: '1px solid #2a2a35', color: '#a0a0c0' }} />
+        <Controls style={{ background: pal.bg, border: `1px solid ${pal.glassBorder}`, color: pal.glassText }} />
 
-        <Panel position="top-left" style={{ display: 'flex', gap: 4, background: 'rgba(20,20,32,0.85)', border: '1px solid #2a2a35', borderRadius: 8, padding: 4 }}>
+        <Panel position="top-left" style={{ display: 'flex', gap: 4, background: pal.glass, border: `1px solid ${pal.glassBorder}`, borderRadius: 8, padding: 4 }}>
           {LAYER_TABS.map((t) => (
             <button
               key={t.id}
@@ -468,7 +471,7 @@ export function Canvas({ generating }: CanvasProps) {
                 padding: '5px 11px', fontSize: 11, fontWeight: 600, letterSpacing: '0.3px',
                 borderRadius: 5, border: 'none', cursor: 'pointer',
                 background: canvasLayer === t.id ? '#6366f1' : 'transparent',
-                color: canvasLayer === t.id ? '#fff' : '#8892a4',
+                color: canvasLayer === t.id ? '#fff' : pal.tabIdle,
               }}
             >
               {t.label}
@@ -483,8 +486,8 @@ export function Canvas({ generating }: CanvasProps) {
             title="Download the current canvas view as a JPG"
             style={{
               padding: '7px 14px', fontSize: 12, fontWeight: 600, letterSpacing: '0.3px',
-              background: 'rgba(20,20,32,0.85)', border: '1px solid #2a2a35', borderRadius: 8,
-              color: '#c9cadb', cursor: exporting ? 'default' : 'pointer', opacity: exporting ? 0.6 : 1,
+              background: pal.glass, border: `1px solid ${pal.glassBorder}`, borderRadius: 8,
+              color: pal.glassText, cursor: exporting ? 'default' : 'pointer', opacity: exporting ? 0.6 : 1,
             }}
           >
             {exporting ? '⟳ Exporting…' : '⬇ Save Image'}

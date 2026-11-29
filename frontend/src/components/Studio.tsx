@@ -671,6 +671,7 @@ export function Studio() {
                         } finally { setGenerating(false); setLlmActive(false); }
                       }}
                       title={lastTemplateSuggestion ? 'Rebuild the canvas from the original template (no LLM)' : 'Pick a different model from the header and click to regenerate the flow'}
+                      className="canvas-float canvas-float--regen"
                       style={{
                         position: 'absolute', bottom: 100, right: 16, zIndex: 10,
                         padding: '6px 14px', fontSize: 12, fontWeight: 600,
@@ -695,6 +696,7 @@ export function Studio() {
                         ? `Will narrate README/MANIFEST/ARCHITECTURE/implementation-plan.md into two polished documents via ${llmConfig?.model} (${llmConfig?.provider}) in a consistent documentation style. Slower — not instant; falls back to the plain docs if that LLM isn't reachable. Configured in Setup.`
                         : 'Plain deterministic docs — configure an LLM in Setup to have Generate Scaffold automatically narrate them instead.'
                     }
+                    className="canvas-float canvas-float--docs"
                     style={{
                       position: 'absolute', bottom: 52, right: 16, zIndex: 10,
                       display: 'flex', alignItems: 'center', gap: 6,
@@ -715,6 +717,7 @@ export function Studio() {
                           ? 'A scaffold was already generated for this project — click to regenerate'
                           : 'Generate and download scaffold ZIP'
                     }
+                    className="canvas-float canvas-float--scaffold"
                     style={{
                       position: 'absolute', bottom: 16, right: 16, zIndex: 10,
                       padding: '8px 16px', fontSize: 13, fontWeight: 600,

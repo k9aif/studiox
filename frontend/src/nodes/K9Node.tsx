@@ -3,6 +3,7 @@ import { Handle, Position } from '@xyflow/react';
 import type { NodeData } from '../types';
 import { useStore } from '../store';
 import { frameworkInfo, frameworkOf } from '../agentFrameworks';
+import { canvasPalette } from '../canvasTheme';
 
 const ICONS: Record<string, string> = {
   intent_squad: '⊕',
@@ -38,9 +39,9 @@ const ZONE_COLORS: Record<string, string> = { GREEN: '#24a148', AMBER: '#f1c21b'
 const AGENT_LIKE_TYPES = new Set(['agent', 'validation_loop', 'critic_actor', 'guard']);
 const SQUAD_LIKE_TYPES = new Set(['squad', 'intent_squad']);
 
-const handleStyle = (color: string) => ({
+const handleStyle = (color: string, ring: string) => ({
   background: color,
-  border: '2px solid #0a0a12',
+  border: `2px solid ${ring}`,
   width: 10,
   height: 10,
   zIndex: 10,
@@ -48,7 +49,8 @@ const handleStyle = (color: string) => ({
 
 export function K9Node({ id, data, selected }: NodeProps) {
   const d = data as NodeData;
-  const { edges, nodes, toggleSquadCollapse, project } = useStore();
+  const { edges, nodes, toggleSquadCollapse, project, theme } = useStore();
+  const pal = canvasPalette(theme);
   // The project's agent framework: orchestrators show the K9-AIF adapter they wrap it with,
   // squads show what they run as (Crew, Graph, Runner + handoffs, ...). Native shows nothing extra.
   const fw = frameworkInfo(frameworkOf(project));
@@ -57,8 +59,8 @@ export function K9Node({ id, data, selected }: NodeProps) {
   if (d.system) {
     return (
       <div style={{
-        background: '#0d0d1a',
-        border: '1.5px dashed #334155',
+        background: pal.systemBg,
+        border: `1.5px dashed ${pal.systemBorder}`,
         borderRadius: 8,
         minWidth: 140,
         opacity: 0.82,
@@ -73,13 +75,13 @@ export function K9Node({ id, data, selected }: NodeProps) {
         <Handle type="source" position={Position.Left}   id="s-left"   style={{ opacity: 0, pointerEvents: 'none' }} />
         <Handle type="source" position={Position.Top}    id="s-top"    style={{ opacity: 0, pointerEvents: 'none' }} />
         <div style={{ padding: '8px 12px' }}>
-          <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#475569', marginBottom: 3 }}>
+          <div style={{ fontSize: 9, fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: pal.systemLabel, marginBottom: 3 }}>
             ⊙ system
           </div>
-          <div style={{ fontSize: 12, fontWeight: 500, color: '#64748b', lineHeight: 1.3 }}>
+          <div style={{ fontSize: 12, fontWeight: 500, color: pal.systemText, lineHeight: 1.3 }}>
             {d.label}
           </div>
-          <div style={{ fontSize: 10, color: '#334155', marginTop: 2, fontFamily: 'monospace' }}>
+          <div style={{ fontSize: 10, color: pal.systemLabel, marginTop: 2, fontFamily: 'monospace' }}>
             {d.abbClass}
           </div>
         </div>
@@ -98,25 +100,25 @@ export function K9Node({ id, data, selected }: NodeProps) {
   return (
     <div
       style={{
-        background: '#1e1e2e',
+        background: pal.nodeBg,
         border: `2px solid ${selected ? '#a78bfa' : d.color}`,
         borderRadius: 10,
         minWidth: 160,
         boxShadow: selected
           ? `0 0 0 3px #a78bfa33, 0 6px 24px ${d.color}55`
-          : `0 2px 12px ${d.color}22`,
+          : pal.nodeShadow(d.color),
         transition: 'all 0.15s ease',
         ...(isSquadLike && zoneColor ? { borderTop: `4px solid ${zoneColor}` } : {}),
       }}
     >
-      <Handle type="target" position={Position.Top}    id="t-top"    style={handleStyle(d.color)} />
-      <Handle type="target" position={Position.Left}   id="t-left"   style={handleStyle(d.color)} />
-      <Handle type="target" position={Position.Right}  id="t-right"  style={handleStyle(d.color)} />
-      <Handle type="target" position={Position.Bottom} id="t-bottom" style={handleStyle(d.color)} />
-      <Handle type="source" position={Position.Bottom} id="s-bottom" style={handleStyle(d.color)} />
-      <Handle type="source" position={Position.Right}  id="s-right"  style={handleStyle(d.color)} />
-      <Handle type="source" position={Position.Left}   id="s-left"   style={handleStyle(d.color)} />
-      <Handle type="source" position={Position.Top}    id="s-top"    style={handleStyle(d.color)} />
+      <Handle type="target" position={Position.Top}    id="t-top"    style={handleStyle(d.color, pal.handleBorder)} />
+      <Handle type="target" position={Position.Left}   id="t-left"   style={handleStyle(d.color, pal.handleBorder)} />
+      <Handle type="target" position={Position.Right}  id="t-right"  style={handleStyle(d.color, pal.handleBorder)} />
+      <Handle type="target" position={Position.Bottom} id="t-bottom" style={handleStyle(d.color, pal.handleBorder)} />
+      <Handle type="source" position={Position.Bottom} id="s-bottom" style={handleStyle(d.color, pal.handleBorder)} />
+      <Handle type="source" position={Position.Right}  id="s-right"  style={handleStyle(d.color, pal.handleBorder)} />
+      <Handle type="source" position={Position.Left}   id="s-left"   style={handleStyle(d.color, pal.handleBorder)} />
+      <Handle type="source" position={Position.Top}    id="s-top"    style={handleStyle(d.color, pal.handleBorder)} />
 
       <div style={{ padding: '10px 14px' }}>
         <div style={{
@@ -139,13 +141,13 @@ export function K9Node({ id, data, selected }: NodeProps) {
           )}
         </div>
         <div style={{
-          fontSize: 13, fontWeight: 600, color: '#e2e2f0',
+          fontSize: 13, fontWeight: 600, color: pal.nodeText,
           lineHeight: 1.3, wordBreak: 'break-word',
         }}>
           {displayLabel(d.label)}
         </div>
         <div style={{
-          fontSize: 10, color: '#6b6b8a', marginTop: 3, fontFamily: 'monospace',
+          fontSize: 10, color: pal.nodeSub, marginTop: 3, fontFamily: 'monospace',
         }}>
           {d.abbClass}
         </div>
