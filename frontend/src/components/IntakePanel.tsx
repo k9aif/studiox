@@ -15,8 +15,8 @@ function Section({ title, defaultOpen = false, children }: { title: string; defa
         background: 'rgba(99,102,241,0.05)', border: '1px solid var(--border)',
         borderRadius: 6, padding: '7px 12px', cursor: 'pointer', marginBottom: open ? 10 : 0,
       }}>
-        <span style={{ fontSize: 11, fontWeight: 600, color: '#8892a4', letterSpacing: '0.8px', textTransform: 'uppercase' }}>{title}</span>
-        <span style={{ fontSize: 10, color: '#475569' }}>{open ? '▲' : '▼'}</span>
+        <span style={{ fontSize: 11, fontWeight: 600, color: 'var(--n-8892a4)', letterSpacing: '0.8px', textTransform: 'uppercase' }}>{title}</span>
+        <span style={{ fontSize: 10, color: 'var(--n-475569)' }}>{open ? '▲' : '▼'}</span>
       </button>
       {open && <div>{children}</div>}
     </div>
@@ -287,7 +287,7 @@ export function IntakePanel({ onSwitchTab }: { onSwitchTab?: (tab: string) => vo
     return 'pending';
   };
   const nodeStyle = (s: 'pending' | 'active' | 'done' | 'failed') => ({
-    color: s === 'done' ? '#34d399' : s === 'failed' ? '#f87171' : s === 'active' ? '#f59e0b' : '#475569',
+    color: s === 'done' ? '#34d399' : s === 'failed' ? '#f87171' : s === 'active' ? '#f59e0b' : 'var(--n-475569)',
     fontWeight: s === 'pending' ? 400 : 600,
   });
   const nodeGlyph = (s: 'pending' | 'active' | 'done' | 'failed') =>
@@ -762,13 +762,13 @@ ${s('Business Vision', (project as any).vision ?? '')}${s('Current State', (proj
                   style={{ padding: '5px 11px', borderRadius: 999, fontSize: 12, cursor: 'pointer',
                            border: `1px solid ${active ? f.color : 'var(--border)'}`,
                            background: active ? `${f.color}22` : 'transparent',
-                           color: active ? f.color : '#8892a4', fontWeight: active ? 600 : 400 }}>
+                           color: active ? f.color : 'var(--n-8892a4)', fontWeight: active ? 600 : 400 }}>
                   {f.label}
                 </button>
               );
             })}
           </div>
-          <div style={{ fontSize: 11.5, color: '#8892a4', marginTop: 8, lineHeight: 1.5 }}>
+          <div style={{ fontSize: 11.5, color: 'var(--n-8892a4)', marginTop: 8, lineHeight: 1.5 }}>
             {frameworkInfo(frameworkOf(project)).note}
             {frameworkOf(project) === 'openai_agents' && (
               <div style={{ marginTop: 4 }}>Agent routing: <b>{routingOf(project) === 'handoffs'
@@ -891,7 +891,7 @@ ${s('Business Vision', (project as any).vision ?? '')}${s('Current State', (proj
                 onKeyDown={(e) => { if (e.key === 'Enter' && repoUrl.trim()) importK9aifProject({ url: repoUrl.trim() }); }}
                 disabled={projectBusy}
                 style={{ width: '100%', marginBottom: 6, padding: '6px 8px', fontSize: 12, borderRadius: 4,
-                  border: '1px solid #334155', background: 'transparent', color: 'inherit', boxSizing: 'border-box' }}
+                  border: '1px solid var(--n-334155)', background: 'transparent', color: 'inherit', boxSizing: 'border-box' }}
               />
               <input
                 type="url"
@@ -900,7 +900,7 @@ ${s('Business Vision', (project as any).vision ?? '')}${s('Current State', (proj
                 onChange={(e) => setLiveUrl(e.target.value)}
                 disabled={projectBusy}
                 style={{ width: '100%', marginBottom: 6, padding: '6px 8px', fontSize: 12, borderRadius: 4,
-                  border: '1px solid #334155', background: 'transparent', color: 'inherit', boxSizing: 'border-box' }}
+                  border: '1px solid var(--n-334155)', background: 'transparent', color: 'inherit', boxSizing: 'border-box' }}
               />
               <div style={{ display: 'flex', gap: 6 }}>
                 <button
@@ -1159,7 +1159,7 @@ ${s('Business Vision', (project as any).vision ?? '')}${s('Current State', (proj
             </div>
           </div>
           <div className="intake-field">
-            <label className="intake-label">Description <span style={{ color: '#94a3b8', fontSize: 9, marginLeft: 2 }}>* at least one context field required</span></label>
+            <label className="intake-label">Description <span style={{ color: 'var(--n-94a3b8)', fontSize: 9, marginLeft: 2 }}>* at least one context field required</span></label>
             <textarea className="intake-textarea" placeholder="Describe the application — what it does, who uses it, and the business context" value={project.description} onChange={(e) => set('description', e.target.value)} rows={3} />
           </div>
         </Section>

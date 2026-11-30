@@ -174,7 +174,7 @@ export function Canvas({ generating }: CanvasProps) {
             position: { x: position.x + 230, y: position.y },
             data: {
               label: 'Message Bus', componentType: 'system' as any,
-              color: '#334155', abbClass: 'Apache Kafka',
+              color: 'var(--n-334155)', abbClass: 'Apache Kafka',
               description: 'Event streaming backbone', system: true,
             } as NodeData,
           } as any);
@@ -307,7 +307,7 @@ export function Canvas({ generating }: CanvasProps) {
               position: { x: pos.x + 230, y: pos.y - 160 },
               data: {
                 label: 'Message Bus', componentType: 'system' as any,
-                color: '#334155', abbClass: 'Apache Kafka',
+                color: 'var(--n-334155)', abbClass: 'Apache Kafka',
                 description: 'Event streaming backbone', system: true,
               } as NodeData,
             } as any);
@@ -471,7 +471,7 @@ export function Canvas({ generating }: CanvasProps) {
                 padding: '5px 11px', fontSize: 11, fontWeight: 600, letterSpacing: '0.3px',
                 borderRadius: 5, border: 'none', cursor: 'pointer',
                 background: canvasLayer === t.id ? '#6366f1' : 'transparent',
-                color: canvasLayer === t.id ? '#fff' : pal.tabIdle,
+                color: canvasLayer === t.id ? 'var(--n-ffffff)' : pal.tabIdle,
               }}
             >
               {t.label}

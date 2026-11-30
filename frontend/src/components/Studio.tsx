@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { ReactFlowProvider } from '@xyflow/react';
 import type { Node, Edge } from '@xyflow/react';
 import { useStore } from '../store';
+import { Sun, Moon } from 'lucide-react';
 import { Palette } from './Palette';
 import { Canvas } from './Canvas';
 import { BottomPanel } from './BottomPanel';
@@ -116,7 +117,7 @@ function ImportedFromBadge({ source }: { source: ImportedFrom }) {
       style={{
         position: 'absolute', bottom: 16, right: 16, zIndex: 10, maxWidth: 380,
         padding: '8px 12px', fontSize: 12, lineHeight: 1.5,
-        background: 'rgba(10,14,24,0.92)', border: '1px solid rgba(20,184,166,0.4)', borderRadius: 6, color: '#cbd5e1',
+        background: 'rgba(10,14,24,0.92)', border: '1px solid rgba(20,184,166,0.4)', borderRadius: 6, color: 'var(--n-cbd5e1)',
       }}
     >
       <div style={{ fontWeight: 600, color: '#14b8a6' }}>Imported K9-AIF application</div>
@@ -129,7 +130,7 @@ function ImportedFromBadge({ source }: { source: ImportedFrom }) {
       {source.live_url && (
         <div>Live: <a href={source.live_url} target="_blank" rel="noreferrer" style={{ color: '#93c5fd' }}>{source.live_url.replace(/^https:\/\//, '')}</a></div>
       )}
-      <div style={{ color: '#94a3b8' }}>Drawn from its own code; re-import to refresh. No scaffold: the application already exists.</div>
+      <div style={{ color: 'var(--n-94a3b8)' }}>Drawn from its own code; re-import to refresh. No scaffold: the application already exists.</div>
       {source.record && (
         <button
           onClick={() => downloadArchitectureDocument(source.record).catch((e) => alertLog(e))}
@@ -152,6 +153,9 @@ export function Studio() {
     setScaffoldFiles, centerTab: storedCenterTab, setCenterTab: setStoredCenterTab, clientId,
     hasGeneratedScaffold, setHasGeneratedScaffold, intakeEpoch,
   } = useStore();
+  // Light/dark switch: the store has always had the theme; nothing in the UI called it until now.
+  const theme = useStore((s) => s.theme);
+  const toggleTheme = useStore((s) => s.toggleTheme);
 
   const handleLogout = () => {
     sessionStorage.removeItem('k9x_authed');
@@ -468,7 +472,7 @@ export function Studio() {
               background: 'rgba(16,185,129,0.08)', border: '1px solid #065f46',
               borderRadius: 5, padding: '3px 6px 3px 10px', color: '#10b981' }}>
               <span style={{ opacity: 0.7 }}>{llmConfig.provider}</span>
-              <span style={{ color: '#475569' }}>·</span>
+              <span style={{ color: 'var(--n-475569)' }}>·</span>
               {availableModels.length > 0 ? (
                 <select
                   value={llmConfig.model}
@@ -476,7 +480,7 @@ export function Studio() {
                   style={{ background: 'transparent', border: 'none', color: '#10b981',
                     fontSize: 11, fontWeight: 600, cursor: 'pointer', outline: 'none' }}
                 >
-                  {availableModels.map((m) => <option key={m} value={m} style={{ background: '#1a1d27', color: '#e2e8f0' }}>{m}</option>)}
+                  {availableModels.map((m) => <option key={m} value={m} style={{ background: 'var(--n-1a1d27)', color: 'var(--n-e2e8f0)' }}>{m}</option>)}
                 </select>
               ) : (
                 <span style={{ fontWeight: 600 }}>{llmConfig.model}</span>
@@ -507,6 +511,12 @@ export function Studio() {
             disabled={nodes.length === 0}
             title="Auto-arrange layout (⊞)"
           >⊞</button>
+          <button
+            className="btn-icon"
+            onClick={toggleTheme}
+            title={theme === 'light' ? 'Switch to dark' : 'Switch to light'}
+            aria-label={theme === 'light' ? 'Switch to dark' : 'Switch to light'}
+          >{theme === 'light' ? <Moon size={15} /> : <Sun size={15} />}</button>
 
           <div className="header-sep" />
 
@@ -541,8 +551,8 @@ export function Studio() {
           style={{
             position: 'absolute', left: leftWidth + (leftCollapsed ? 0 : 4), top: 70, zIndex: 20,
             width: 18, height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center',
-            background: '#1e1e2e', border: '1px solid #2a2a35', borderRadius: '0 5px 5px 0',
-            color: '#8892a4', cursor: 'pointer', fontSize: 11, padding: 0,
+            background: 'var(--n-1e1e2e)', border: '1px solid var(--n-2a2a35)', borderRadius: '0 5px 5px 0',
+            color: 'var(--n-8892a4)', cursor: 'pointer', fontSize: 11, padding: 0,
           }}
         >
           {leftCollapsed ? '▶' : '◀'}
@@ -702,7 +712,7 @@ export function Studio() {
                       display: 'flex', alignItems: 'center', gap: 6,
                       padding: '5px 10px', fontSize: 11, fontWeight: 500,
                       background: 'rgba(0,0,0,0.5)', borderRadius: 6,
-                      color: hasLlmConfigured ? '#a78bfa' : '#94a3b8',
+                      color: hasLlmConfigured ? '#a78bfa' : 'var(--n-94a3b8)',
                     }}
                   >
                     {hasLlmConfigured ? '✨ Rich LLM-narrated docs' : 'Plain docs (no LLM configured)'}

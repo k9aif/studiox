@@ -17,20 +17,20 @@ export function AboutStudio() {
           Not just agents — architecture.
         </div>
         {ver && (
-          <div style={{ fontSize: 12, color: '#94a3b8', marginBottom: 16, lineHeight: 1.7 }}>
-            Version <strong style={{ color: '#c8d0de' }}>{ver.version}</strong>
-            {' · '}build <strong style={{ color: '#c8d0de' }}>{ver.commit}</strong>
+          <div style={{ fontSize: 12, color: 'var(--n-94a3b8)', marginBottom: 16, lineHeight: 1.7 }}>
+            Version <strong style={{ color: 'var(--n-c8d0de)' }}>{ver.version}</strong>
+            {' · '}build <strong style={{ color: 'var(--n-c8d0de)' }}>{ver.commit}</strong>
             {' · '}deployed {ver.built}
             <br />
-            Scaffolds pin <strong style={{ color: '#c8d0de' }}>k9-aif {ver.scaffold_pins}</strong>
+            Scaffolds pin <strong style={{ color: 'var(--n-c8d0de)' }}>k9-aif {ver.scaffold_pins}</strong>
             {ver.k9_aif_installed && <> · inspected with k9-aif {ver.k9_aif_installed}</>}
           </div>
         )}
-        <div style={{ fontSize: 13, color: '#94a3b8', lineHeight: 1.8 }}>
+        <div style={{ fontSize: 13, color: 'var(--n-94a3b8)', lineHeight: 1.8 }}>
           K9X Studio is a visual drag-and-drop workbench for designing K9-AIF compliant
-          multi-agent architectures. Upload a <strong style={{ color: '#c8d0de' }}>BPMN
-          diagram</strong>, <strong style={{ color: '#c8d0de' }}>process spec (.md)</strong>, and{' '}
-          <strong style={{ color: '#c8d0de' }}>Agent Evaluation Plan (-evals.md)</strong> — from any BPMN 2.0
+          multi-agent architectures. Upload a <strong style={{ color: 'var(--n-c8d0de)' }}>BPMN
+          diagram</strong>, <strong style={{ color: 'var(--n-c8d0de)' }}>process spec (.md)</strong>, and{' '}
+          <strong style={{ color: 'var(--n-c8d0de)' }}>Agent Evaluation Plan (-evals.md)</strong> — from any BPMN 2.0
           tool or IBM Process Studio — to generate the full set of artifacts: canvas, traceability matrix, framework coverage
           analysis, and a ready-to-run scaffold.
         </div>
@@ -40,27 +40,27 @@ export function AboutStudio() {
       <div style={{
         marginBottom: 28, padding: '12px 16px',
         background: 'rgba(20,184,166,0.05)', border: '1px solid #14b8a633', borderRadius: 8,
-        fontSize: 13, color: '#94a3b8', lineHeight: 2,
+        fontSize: 13, color: 'var(--n-94a3b8)', lineHeight: 2,
       }}>
         <span style={{ color: '#14b8a6', fontWeight: 600 }}>Design-time flow: </span>
         <span>Your process (any BPMN 2.0 tool, a written spec, or IBM Process Studio)</span>
-        <span style={{ color: '#475569' }}> → </span>
+        <span style={{ color: 'var(--n-475569)' }}> → </span>
         <span style={{ color: '#a5b4fc', fontWeight: 600 }}>K9X Studio (this)</span>
       </div>
 
       {/* Workflow */}
       <div style={{
         marginBottom: 28, padding: '12px 16px',
-        background: 'rgba(99,102,241,0.06)', border: '1px solid #2a2d3e', borderRadius: 8,
-        fontSize: 13, color: '#94a3b8', lineHeight: 2,
+        background: 'rgba(99,102,241,0.06)', border: '1px solid var(--n-2a2d3e)', borderRadius: 8,
+        fontSize: 13, color: 'var(--n-94a3b8)', lineHeight: 2,
       }}>
         <span style={{ color: '#6366f1', fontWeight: 600 }}>How to use: </span>
         <span style={{ color: '#a5b4fc' }}>Setup LLM (optional — BPMN/spec import is rule-based by default)</span>
-        <span style={{ color: '#475569' }}> → </span>
+        <span style={{ color: 'var(--n-475569)' }}> → </span>
         <span>Upload BPMN + Spec + Eval Plan</span>
-        <span style={{ color: '#475569' }}> → </span>
+        <span style={{ color: 'var(--n-475569)' }}> → </span>
         <span>Canvas auto-generates</span>
-        <span style={{ color: '#475569' }}> → </span>
+        <span style={{ color: 'var(--n-475569)' }}> → </span>
         <span style={{ color: '#10b981', fontWeight: 600 }}>⬇ Generate Scaffold</span>
       </div>
 
@@ -81,7 +81,7 @@ export function AboutStudio() {
             <span style={{ fontSize: 18 }}>{icon}</span>
             <div>
               <div style={{ fontSize: 13, fontWeight: 500, color: 'var(--text)' }}>{title as string}</div>
-              <div style={{ fontSize: 12, color: '#94a3b8' }}>{desc as string}</div>
+              <div style={{ fontSize: 12, color: 'var(--n-94a3b8)' }}>{desc as string}</div>
             </div>
           </div>
         ))}
@@ -92,8 +92,8 @@ export function AboutStudio() {
         <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '1px' }}>
           How the Canvas is Generated
         </div>
-        <div style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.8, marginBottom: 8 }}>
-          The studio uses a <strong style={{ color: '#c8d0de' }}>layered approach</strong> to generate the architecture canvas. The backend has built-in rules to decide when the LLM needs to be used — and when it doesn't. If you don't see the processing overlay, it means the canvas was generated instantly using rule-based logic, which is by design.
+        <div style={{ fontSize: 12, color: 'var(--n-94a3b8)', lineHeight: 1.8, marginBottom: 8 }}>
+          The studio uses a <strong style={{ color: 'var(--n-c8d0de)' }}>layered approach</strong> to generate the architecture canvas. The backend has built-in rules to decide when the LLM needs to be used — and when it doesn't. If you don't see the processing overlay, it means the canvas was generated instantly using rule-based logic, which is by design.
         </div>
         {[
           ['1', 'Structured spec document (.md)', 'The spec doc contains section 3.1.8 Agent Definition Register — a table with agent names, zones (GREEN/AMBER/RED), and patterns. Generated by enterprise architecture tools, process modelers, or hand-crafted. The parser extracts agents directly and groups by zone. No LLM required. Deterministic and instant.', '#10b981'],
@@ -102,10 +102,10 @@ export function AboutStudio() {
           ['4', 'BPMN / template / manual', 'BPMN uploads extract tasks from process flows. Templates use hand-designed architectures. Manual entry uses the intake fields with LLM or rule-based defaults.', '#8b5cf6'],
         ].map(([num, title, desc, color]) => (
           <div key={num as string} style={{ display: 'flex', gap: 12, marginBottom: 12, marginTop: 8, padding: '10px 14px', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8 }}>
-            <div style={{ width: 22, height: 22, borderRadius: '50%', background: color as string, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, flexShrink: 0, marginTop: 1 }}>{num as string}</div>
+            <div style={{ width: 22, height: 22, borderRadius: '50%', background: color as string, color: 'var(--n-ffffff)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, flexShrink: 0, marginTop: 1 }}>{num as string}</div>
             <div>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#c8d0de', marginBottom: 3 }}>{title as string}</div>
-              <div style={{ fontSize: 11, color: '#64748b', lineHeight: 1.6 }}>{desc as string}</div>
+              <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--n-c8d0de)', marginBottom: 3 }}>{title as string}</div>
+              <div style={{ fontSize: 11, color: 'var(--n-64748b)', lineHeight: 1.6 }}>{desc as string}</div>
             </div>
           </div>
         ))}
@@ -119,8 +119,8 @@ export function AboutStudio() {
         <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '1px' }}>
           Every Input Gets a Mapped k9x_ Output
         </div>
-        <div style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.8, marginBottom: 8 }}>
-          Every file you upload gets a corresponding <code style={{ color: '#c8d0de' }}>k9x_</code>-prefixed
+        <div style={{ fontSize: 12, color: 'var(--n-94a3b8)', lineHeight: 1.8, marginBottom: 8 }}>
+          Every file you upload gets a corresponding <code style={{ color: 'var(--n-c8d0de)' }}>k9x_</code>-prefixed
           document back in the scaffold, showing exactly how it maps onto the generated K9-AIF components —
           your original content stays intact; K9X Studio only adds the mapping on top.
         </div>
@@ -132,12 +132,12 @@ export function AboutStudio() {
           <div key={input as string} style={{ display: 'flex', gap: 12, marginBottom: 12, padding: '10px 14px', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 8 }}>
             <span style={{ fontSize: 18 }}>{icon}</span>
             <div>
-              <div style={{ fontSize: 12, color: '#94a3b8' }}>
-                <span style={{ color: '#c8d0de', fontWeight: 500 }}>{input as string}</span>
-                <span style={{ color: '#475569' }}> → </span>
+              <div style={{ fontSize: 12, color: 'var(--n-94a3b8)' }}>
+                <span style={{ color: 'var(--n-c8d0de)', fontWeight: 500 }}>{input as string}</span>
+                <span style={{ color: 'var(--n-475569)' }}> → </span>
                 <code style={{ color: '#a78bfa' }}>{output as string}</code>
               </div>
-              <div style={{ fontSize: 11, color: '#64748b', lineHeight: 1.6, marginTop: 3 }}>{desc as string}</div>
+              <div style={{ fontSize: 11, color: 'var(--n-64748b)', lineHeight: 1.6, marginTop: 3 }}>{desc as string}</div>
             </div>
           </div>
         ))}
@@ -148,9 +148,9 @@ export function AboutStudio() {
         <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '1px' }}>
           Architecture Standards & LLM
         </div>
-        <div style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.8, marginBottom: 10 }}>
-          The canvas always follows <strong style={{ color: '#c8d0de' }}>K9-AIF architecture standards</strong> — Router → Orchestrator → Squad → Agent hierarchy, with zone-based agent classification (GREEN / AMBER / RED).<br/><br/>
-          When an LLM is configured, it interprets the uploaded spec and groups agents into squads. The <strong style={{ color: '#c8d0de' }}>flow on the canvas may differ depending on the LLM chosen</strong> — a stronger model produces richer, more contextual groupings. A weaker model may return fewer agents or incomplete structure, in which case the system falls back to rule-based grouping.
+        <div style={{ fontSize: 12, color: 'var(--n-94a3b8)', lineHeight: 1.8, marginBottom: 10 }}>
+          The canvas always follows <strong style={{ color: 'var(--n-c8d0de)' }}>K9-AIF architecture standards</strong> — Router → Orchestrator → Squad → Agent hierarchy, with zone-based agent classification (GREEN / AMBER / RED).<br/><br/>
+          When an LLM is configured, it interprets the uploaded spec and groups agents into squads. The <strong style={{ color: 'var(--n-c8d0de)' }}>flow on the canvas may differ depending on the LLM chosen</strong> — a stronger model produces richer, more contextual groupings. A weaker model may return fewer agents or incomplete structure, in which case the system falls back to rule-based grouping.
         </div>
         {[
           ['✓ Best',     'Claude Haiku / Sonnet / Opus',      'Reliable JSON, consistent groupings every run — recommended for production use'],
@@ -163,7 +163,7 @@ export function AboutStudio() {
             <span style={{ fontSize: 11, color: (badge as string).startsWith('✓') ? '#10b981' : '#f59e0b', flexShrink: 0, marginTop: 1 }}>{badge as string}</span>
             <div>
               <div style={{ fontSize: 12, fontWeight: 500, color: 'var(--text)' }}>{model as string}</div>
-              <div style={{ fontSize: 11, color: '#64748b' }}>{desc as string}</div>
+              <div style={{ fontSize: 11, color: 'var(--n-64748b)' }}>{desc as string}</div>
             </div>
           </div>
         ))}
@@ -174,11 +174,11 @@ export function AboutStudio() {
         <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '1px' }}>
           Built-In Coverage for Agent Evaluation Plans
         </div>
-        <div style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.8, marginBottom: 10 }}>
+        <div style={{ fontSize: 12, color: 'var(--n-94a3b8)', lineHeight: 1.8, marginBottom: 10 }}>
           An Agent Evaluation Plan (-evals.md, e.g. from IBM Process Studio) classifies every test case into
           one of eight categories. Two of those categories are already substantially implemented by the K9-AIF
           framework — not asserted, verified against the framework's own source and{' '}
-          <span style={{ color: '#c8d0de' }}>k9x_satan</span>'s attack suite. Stage an eval plan on the
+          <span style={{ color: 'var(--n-c8d0de)' }}>k9x_satan</span>'s attack suite. Stage an eval plan on the
           Intake tab and the Evals tab shows this same breakdown per test case, for the actual project.
         </div>
         {[
@@ -202,11 +202,11 @@ export function AboutStudio() {
           <div key={category as string} style={{ display: 'flex', gap: 12, marginBottom: 8, padding: '8px 12px', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: 6 }}>
             <span style={{
               fontSize: 11, flexShrink: 0, marginTop: 1, minWidth: 74,
-              color: (badge as string).startsWith('✓') ? '#10b981' : (badge as string).startsWith('⚠') ? '#f59e0b' : (badge as string).startsWith('□') ? '#6366f1' : '#64748b',
+              color: (badge as string).startsWith('✓') ? '#10b981' : (badge as string).startsWith('⚠') ? '#f59e0b' : (badge as string).startsWith('□') ? '#6366f1' : 'var(--n-64748b)',
             }}>{badge as string}</span>
             <div>
               <div style={{ fontSize: 12, fontWeight: 600, color: 'var(--text)' }}>{category as string}</div>
-              <div style={{ fontSize: 11, color: '#64748b', lineHeight: 1.6 }}>{desc as string}</div>
+              <div style={{ fontSize: 11, color: 'var(--n-64748b)', lineHeight: 1.6 }}>{desc as string}</div>
             </div>
           </div>
         ))}
@@ -226,7 +226,7 @@ export function AboutStudio() {
         ].map(([name, desc, highlight]) => (
           <div key={name as string} style={{ display: 'flex', gap: 12, marginBottom: 8, fontSize: 12 }}>
             <span style={{ color: typeof highlight === 'string' ? highlight : highlight ? '#34d399' : '#6366f1', minWidth: 160, fontWeight: highlight ? 600 : 500 }}>{name as string}</span>
-            <span style={{ color: '#94a3b8' }}>{desc as string}</span>
+            <span style={{ color: 'var(--n-94a3b8)' }}>{desc as string}</span>
           </div>
         ))}
       </div>
@@ -236,14 +236,14 @@ export function AboutStudio() {
         <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--text)', marginBottom: 12, textTransform: 'uppercase', letterSpacing: '1px' }}>
           How This Studio Is Built
         </div>
-        <div style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.8, marginBottom: 12 }}>
+        <div style={{ fontSize: 12, color: 'var(--n-94a3b8)', lineHeight: 1.8, marginBottom: 12 }}>
           K9X Studio doesn't just help you design K9-AIF architectures — it is one. It runs{' '}
           <span style={{ color: '#a5b4fc' }}>pip install k9-aif</span> to pull in the published{' '}
           <span style={{ color: '#a5b4fc' }}>k9_aif_abb</span> framework package and builds its
           own router and agent layers — <span style={{ color: '#a5b4fc' }}>studio_core</span> /{' '}
           <span style={{ color: '#a5b4fc' }}>studio_agents</span> — directly on top of it.
         </div>
-        <div style={{ fontSize: 12, color: '#94a3b8', lineHeight: 1.8, marginBottom: 12 }}>
+        <div style={{ fontSize: 12, color: 'var(--n-94a3b8)', lineHeight: 1.8, marginBottom: 12 }}>
           The spec-import flow you just used — upload a doc, get a canvas — runs as a real
           K9-AIF squad: <span style={{ color: '#a5b4fc' }}>GovernanceAgent</span> screens the
           document, then <span style={{ color: '#a5b4fc' }}>SpecParserAgent</span> spawns three
@@ -261,7 +261,7 @@ export function AboutStudio() {
           style={{
             display: 'inline-flex', alignItems: 'center', gap: 8,
             fontSize: 12, fontWeight: 600, color: '#34d399',
-            padding: '8px 14px', border: '1px solid #2a2d3e', borderRadius: 8,
+            padding: '8px 14px', border: '1px solid var(--n-2a2d3e)', borderRadius: 8,
             background: 'rgba(52,211,153,0.06)', textDecoration: 'none',
           }}
         >
@@ -275,7 +275,7 @@ export function AboutStudio() {
       <div style={{
         marginBottom: 28, padding: '12px 16px',
         background: 'rgba(245,158,11,0.05)', border: '1px solid #f59e0b33', borderRadius: 8,
-        fontSize: 12, color: '#94a3b8', lineHeight: 1.8,
+        fontSize: 12, color: 'var(--n-94a3b8)', lineHeight: 1.8,
       }}>
         <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#f59e0b', marginBottom: 10 }}>
           🔮 Future Enhancements
@@ -285,8 +285,8 @@ export function AboutStudio() {
           <div style={{ color: '#f59e0b', fontWeight: 600, marginBottom: 4 }}>1. Requirements Compliance Check</div>
           <div>
             After scaffold generation, use a backend LLM to check the generated
-            <span style={{ color: '#c8d0de' }}> implementation-plan.md</span> traceability matrix against the original
-            <span style={{ color: '#c8d0de' }}> spec/blueprint .md</span> (not the BPMN — that's structure-only; not the
+            <span style={{ color: 'var(--n-c8d0de)' }}> implementation-plan.md</span> traceability matrix against the original
+            <span style={{ color: 'var(--n-c8d0de)' }}> spec/blueprint .md</span> (not the BPMN — that's structure-only; not the
             eval plan — that's derived from the blueprint, not the original ask) — flagging any named agent, tool,
             HITL touchpoint, observability metric, or behavioral rule from the blueprint with no corresponding row in
             the generated matrix, using whichever LLM is configured in Setup.
@@ -299,7 +299,7 @@ export function AboutStudio() {
             Deepen this page's <span style={{ color: '#c8d0de' }}>"How the Canvas is Generated"</span> section with
             the actual under-the-hood mechanics: BPMN/blueprint/eval files are fully parsed at <em>upload</em> time
             (XML tree walk / regex table extraction), not at Generate time — clicking Generate just joins two
-            already-parsed structures via <span style={{ color: '#c8d0de' }}>blueprint_service.combine()</span>'s
+            already-parsed structures via <span style={{ color: 'var(--n-c8d0de)' }}>blueprint_service.combine()</span>'s
             three-way match (BPMN task name ↔ blueprint ATS step name ↔ agent's Owned Steps), which is why it
             completes in milliseconds with zero LLM calls. Worth explaining so it doesn't read as suspiciously fast.
           </div>
@@ -315,10 +315,10 @@ export function AboutStudio() {
           ['Website',    'k9x.ai'],
         ].map(([label, value]) => (
           <div key={label as string} style={{ display: 'flex', gap: 12, fontSize: 11 }}>
-            <span style={{ color: '#475569', minWidth: 90 }}>{label as string}</span>
+            <span style={{ color: 'var(--n-475569)', minWidth: 90 }}>{label as string}</span>
             {label === 'Website'
               ? <a href="https://k9x.ai" target="_blank" rel="noopener noreferrer" style={{ color: '#6366f1' }}>{value as string}</a>
-              : <span style={{ color: '#64748b' }}>{value as string}</span>
+              : <span style={{ color: 'var(--n-64748b)' }}>{value as string}</span>
             }
           </div>
         ))}

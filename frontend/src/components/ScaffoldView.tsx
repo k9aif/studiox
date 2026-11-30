@@ -56,11 +56,11 @@ function buildTree(files: { path: string; content: string; binary?: boolean }[])
 function FileIcon({ name }: { name: string }) {
   if (name.endsWith('.py')) return <span style={{ color: '#3b82f6' }}>🐍</span>;
   if (name.endsWith('.yaml') || name.endsWith('.yml')) return <span style={{ color: '#f59e0b' }}>📋</span>;
-  if (name.endsWith('.md')) return <span style={{ color: '#94a3b8' }}>📄</span>;
+  if (name.endsWith('.md')) return <span style={{ color: 'var(--n-94a3b8)' }}>📄</span>;
   if (name.endsWith('.sh')) return <span style={{ color: '#10b981' }}>⚙</span>;
   if (name.endsWith('.env') || name === '.env.example') return <span style={{ color: '#f87171' }}>🔑</span>;
   if (name.endsWith('.py') && name.startsWith('test_')) return <span style={{ color: '#a78bfa' }}>🧪</span>;
-  return <span style={{ color: '#64748b' }}>📄</span>;
+  return <span style={{ color: 'var(--n-64748b)' }}>📄</span>;
 }
 
 function TreeItem({ node, depth, selected, onSelect, expanded, onToggle }: {
@@ -79,19 +79,19 @@ function TreeItem({ node, depth, selected, onSelect, expanded, onToggle }: {
         style={{
           padding: `2px 8px 2px ${8 + indent}px`,
           cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 5,
-          color: isSelected ? '#a5b4fc' : node.isDir ? '#c8d0de' : '#8892a4',
+          color: isSelected ? '#a5b4fc' : node.isDir ? 'var(--n-c8d0de)' : 'var(--n-8892a4)',
           background: isSelected ? 'rgba(99,102,241,0.1)' : 'transparent',
           borderLeft: isSelected ? '2px solid #6366f1' : '2px solid transparent',
           fontSize: 12, userSelect: 'none',
         }}
       >
         {node.isDir ? (
-          <span style={{ fontSize: 9, color: '#475569', minWidth: 8 }}>{isExpanded ? '▼' : '▶'}</span>
+          <span style={{ fontSize: 9, color: 'var(--n-475569)', minWidth: 8 }}>{isExpanded ? '▼' : '▶'}</span>
         ) : (
           <span style={{ minWidth: 8 }} />
         )}
         {node.isDir ? (
-          <span style={{ color: isExpanded ? '#f59e0b' : '#94a3b8' }}>📁</span>
+          <span style={{ color: isExpanded ? '#f59e0b' : 'var(--n-94a3b8)' }}>📁</span>
         ) : (
           <FileIcon name={node.name} />
         )}
@@ -167,10 +167,10 @@ export function ScaffoldView() {
         background: 'var(--panel)', display: 'flex', flexDirection: 'column',
       }}>
         <div style={{ padding: '6px 8px', borderBottom: '1px solid var(--border)', display: 'flex', gap: 6, alignItems: 'center' }}>
-          <span style={{ fontSize: 10, color: '#475569', fontWeight: 600, flex: 1 }}>FILES ({scaffoldFiles.length})</span>
-          <button onClick={expandAll} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: 10 }} title="Expand all">⊞</button>
-          <button onClick={() => setExpanded(new Set())} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: 10 }} title="Collapse all">⊟</button>
-          <button onClick={() => setTreeWidth(v => v === 280 ? 380 : 280)} style={{ background: 'none', border: 'none', color: '#64748b', cursor: 'pointer', fontSize: 10 }} title="Toggle width">◧</button>
+          <span style={{ fontSize: 10, color: 'var(--n-475569)', fontWeight: 600, flex: 1 }}>FILES ({scaffoldFiles.length})</span>
+          <button onClick={expandAll} style={{ background: 'none', border: 'none', color: 'var(--n-64748b)', cursor: 'pointer', fontSize: 10 }} title="Expand all">⊞</button>
+          <button onClick={() => setExpanded(new Set())} style={{ background: 'none', border: 'none', color: 'var(--n-64748b)', cursor: 'pointer', fontSize: 10 }} title="Collapse all">⊟</button>
+          <button onClick={() => setTreeWidth(v => v === 280 ? 380 : 280)} style={{ background: 'none', border: 'none', color: 'var(--n-64748b)', cursor: 'pointer', fontSize: 10 }} title="Toggle width">◧</button>
         </div>
         <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', padding: '4px 0' }}>
           {tree.map((node) => (
@@ -189,7 +189,7 @@ export function ScaffoldView() {
           <>
             <div style={{
               padding: '8px 16px', borderBottom: '1px solid var(--border)',
-              fontSize: 11, color: '#64748b', fontFamily: "'SF Mono', monospace",
+              fontSize: 11, color: 'var(--n-64748b)', fontFamily: "'SF Mono', monospace",
               background: 'var(--surface)', display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             }}>
               <span>{selectedFile.path}</span>
@@ -206,15 +206,15 @@ export function ScaffoldView() {
             {selectedFile.binary ? (
               <div style={{ padding: '24px 32px', overflow: 'auto', display: 'flex', justifyContent: 'center' }}>
                 <img src={`data:image/png;base64,${selectedFile.content}`} alt={selectedFile.path}
-                  style={{ maxWidth: '100%', background: '#ffffff', borderRadius: 6, boxShadow: '0 2px 12px rgba(0,0,0,0.35)' }} />
+                  style={{ maxWidth: '100%', background: 'var(--n-ffffff)', borderRadius: 6, boxShadow: '0 2px 12px rgba(0,0,0,0.35)' }} />
               </div>
             ) : selectedFile.path.endsWith('.md') ? (
-              <div style={{ padding: '24px 32px', overflow: 'auto', color: '#c8d0de', lineHeight: 1.7, fontSize: 13 }}
+              <div style={{ padding: '24px 32px', overflow: 'auto', color: 'var(--n-c8d0de)', lineHeight: 1.7, fontSize: 13 }}
                 dangerouslySetInnerHTML={{ __html: marked.parse(selectedFile.content) as string }} />
             ) : (
               <pre style={{
                 margin: 0, padding: '16px', fontSize: 12, lineHeight: 1.7,
-                color: '#c8d0de', background: 'var(--bg)', overflow: 'auto',
+                color: 'var(--n-c8d0de)', background: 'var(--bg)', overflow: 'auto',
                 fontFamily: "'SF Mono', 'Fira Code', monospace", whiteSpace: 'pre-wrap',
               }}>
                 {selectedFile.content}

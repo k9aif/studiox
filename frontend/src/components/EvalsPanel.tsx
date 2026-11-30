@@ -42,11 +42,11 @@ function resolveComponent(step: string, mappingRows: any[]): string | null {
 
 const thStyle: CSSProperties = {
   textAlign: 'left', padding: '6px 10px', fontSize: 10, fontWeight: 700,
-  letterSpacing: '0.06em', textTransform: 'uppercase', color: '#8892a4',
+  letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--n-8892a4)',
   borderBottom: '1px solid var(--border)', whiteSpace: 'nowrap',
 };
 const tdStyle: CSSProperties = {
-  padding: '7px 10px', fontSize: 12, color: '#c9cadb',
+  padding: '7px 10px', fontSize: 12, color: 'var(--n-c9cadb)',
   borderBottom: '1px solid var(--border-hover)', verticalAlign: 'top',
 };
 
@@ -58,20 +58,20 @@ function CategorySection({ title, rows, mappingRows, defaultOpen }: { title: str
         width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between',
         background: 'rgba(99,102,241,0.05)', border: 'none', padding: '10px 14px', cursor: 'pointer',
       }}>
-        <span style={{ fontSize: 12, fontWeight: 700, color: '#c9cadb' }}>{title}</span>
-        <span style={{ fontSize: 11, color: '#8892a4' }}>{rows.length} case{rows.length === 1 ? '' : 's'} {open ? '▲' : '▼'}</span>
+        <span style={{ fontSize: 12, fontWeight: 700, color: 'var(--n-c9cadb)' }}>{title}</span>
+        <span style={{ fontSize: 11, color: 'var(--n-8892a4)' }}>{rows.length} case{rows.length === 1 ? '' : 's'} {open ? '▲' : '▼'}</span>
       </button>
       {open && (
         <div style={{ overflow: 'auto', maxHeight: 360 }}>
           <table style={{ borderCollapse: 'collapse', width: '100%', minWidth: 1180 }}>
             <thead>
               <tr>
-                <th style={{ ...thStyle, position: 'sticky', top: 0, background: '#121218', zIndex: 1 }}>ID</th>
-                <th style={{ ...thStyle, width: 240, position: 'sticky', top: 0, background: '#121218', zIndex: 1 }}>Agent</th>
-                <th style={{ ...thStyle, width: 300, position: 'sticky', top: 0, background: '#121218', zIndex: 1 }}>Scenario</th>
-                <th style={{ ...thStyle, width: 260, position: 'sticky', top: 0, background: '#121218', zIndex: 1 }}>Pass Criteria</th>
-                <th style={{ ...thStyle, position: 'sticky', top: 0, background: '#121218', zIndex: 1 }}>Severity</th>
-                <th style={{ ...thStyle, width: 260, position: 'sticky', top: 0, background: '#121218', zIndex: 1 }}>Framework Coverage</th>
+                <th style={{ ...thStyle, position: 'sticky', top: 0, background: 'var(--n-121218)', zIndex: 1 }}>ID</th>
+                <th style={{ ...thStyle, width: 240, position: 'sticky', top: 0, background: 'var(--n-121218)', zIndex: 1 }}>Agent</th>
+                <th style={{ ...thStyle, width: 300, position: 'sticky', top: 0, background: 'var(--n-121218)', zIndex: 1 }}>Scenario</th>
+                <th style={{ ...thStyle, width: 260, position: 'sticky', top: 0, background: 'var(--n-121218)', zIndex: 1 }}>Pass Criteria</th>
+                <th style={{ ...thStyle, position: 'sticky', top: 0, background: 'var(--n-121218)', zIndex: 1 }}>Severity</th>
+                <th style={{ ...thStyle, width: 260, position: 'sticky', top: 0, background: 'var(--n-121218)', zIndex: 1 }}>Framework Coverage</th>
               </tr>
             </thead>
             <tbody>
@@ -80,15 +80,15 @@ function CategorySection({ title, rows, mappingRows, defaultOpen }: { title: str
                 const coverage = r.framework_coverage;
                 return (
                   <tr key={r.id}>
-                    <td style={{ ...tdStyle, fontFamily: 'monospace', color: '#6b6b8a' }}>{r.id}</td>
+                    <td style={{ ...tdStyle, fontFamily: 'monospace', color: 'var(--n-6b6b8a)' }}>{r.id}</td>
                     <td style={{ ...tdStyle, whiteSpace: 'normal', wordBreak: 'break-word' }}>
                       {r.agent}
-                      {component && <div style={{ fontSize: 10, color: '#8892a4', marginTop: 2 }}>→ {component}</div>}
+                      {component && <div style={{ fontSize: 10, color: 'var(--n-8892a4)', marginTop: 2 }}>→ {component}</div>}
                     </td>
                     <td style={{ ...tdStyle, whiteSpace: 'normal', wordBreak: 'break-word' }}>{r.scenario}</td>
-                    <td style={{ ...tdStyle, whiteSpace: 'normal', wordBreak: 'break-word', color: '#8892a4', fontSize: 11 }}>{r.pass_criteria}</td>
+                    <td style={{ ...tdStyle, whiteSpace: 'normal', wordBreak: 'break-word', color: 'var(--n-8892a4)', fontSize: 11 }}>{r.pass_criteria}</td>
                     <td style={tdStyle}>
-                      <span style={{ color: SEVERITY_COLORS[(r.severity || '').toLowerCase()] ?? '#8892a4', fontWeight: 600, fontSize: 11 }}>
+                      <span style={{ color: SEVERITY_COLORS[(r.severity || '').toLowerCase()] ?? 'var(--n-8892a4)', fontWeight: 600, fontSize: 11 }}>
                         {r.severity}
                       </span>
                     </td>
@@ -111,9 +111,9 @@ function CategorySection({ title, rows, mappingRows, defaultOpen }: { title: str
                           })}
                         </div>
                       ) : coverage && coverage.note ? (
-                        <span style={{ fontSize: 10, color: '#8892a4', fontStyle: 'italic' }}>{coverage.note}</span>
+                        <span style={{ fontSize: 10, color: 'var(--n-8892a4)', fontStyle: 'italic' }}>{coverage.note}</span>
                       ) : (
-                        <span style={{ color: '#5b5b78', fontSize: 11 }}>—</span>
+                        <span style={{ color: 'var(--n-5b5b78)', fontSize: 11 }}>—</span>
                       )}
                     </td>
                   </tr>
@@ -135,7 +135,7 @@ export function EvalsPanel() {
   if (rows.length === 0) {
     return (
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 36 }}>
-        <div style={{ maxWidth: 460, textAlign: 'center', color: '#5b5b78', fontSize: 13, lineHeight: 1.7 }}>
+        <div style={{ maxWidth: 460, textAlign: 'center', color: 'var(--n-5b5b78)', fontSize: 13, lineHeight: 1.7 }}>
           This tab shows staged test cases from an Agent Evaluation Plan — a Markdown file (usually
           ending in <code>-evals.md</code>) with Functional, Behavioral, Adversarial and other eval
           sections, such as the one IBM Process Studio generates alongside its BPMN and spec.
@@ -155,10 +155,10 @@ export function EvalsPanel() {
   return (
     <div style={{ flex: 1, minHeight: 0, overflow: 'auto', padding: '20px 28px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div>
-        <div style={{ fontSize: 15, fontWeight: 700, color: '#e2e2f0', marginBottom: 4 }}>
+        <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--n-e2e2f0)', marginBottom: 4 }}>
           Agent Evaluation Plan
         </div>
-        <div style={{ fontSize: 12, color: '#8892a4' }}>
+        <div style={{ fontSize: 12, color: 'var(--n-8892a4)' }}>
           {(project as any).source_evals_filename} — {rows.length} test cases staged. Generating the scaffold adds
           one pytest stub per case under <code>tests/evals/</code>, grouped the same way as below — every stub
           runs and passes out of the box; the SA replaces each placeholder with a real assertion against its own
@@ -170,10 +170,10 @@ export function EvalsPanel() {
         {categories.map(([cat, catRows]) => (
           <div key={cat} style={{
             background: 'rgba(99,102,241,0.06)', border: '1px solid var(--border)', borderRadius: 6,
-            padding: '6px 12px', fontSize: 12, color: '#c9cadb',
+            padding: '6px 12px', fontSize: 12, color: 'var(--n-c9cadb)',
           }}>
-            <span style={{ fontWeight: 700, color: '#e2e2f0' }}>{catRows.length}</span>{' '}
-            <span style={{ color: '#8892a4' }}>{CATEGORY_TITLES[cat] ?? cat}</span>
+            <span style={{ fontWeight: 700, color: 'var(--n-e2e2f0)' }}>{catRows.length}</span>{' '}
+            <span style={{ color: 'var(--n-8892a4)' }}>{CATEGORY_TITLES[cat] ?? cat}</span>
           </div>
         ))}
       </div>

@@ -49,7 +49,7 @@ export function Inspector() {
           <p>Select a node to configure it</p>
         </div>
         {footer}
-        <div style={{ padding: '8px 12px', margin: '4px 0', background: 'rgba(99,102,241,0.06)', border: '1px solid #2a2d3e', borderRadius: 6, fontSize: 11, color: '#6366f1' }}>
+        <div style={{ padding: '8px 12px', margin: '4px 0', background: 'rgba(99,102,241,0.06)', border: '1px solid var(--n-2a2d3e)', borderRadius: 6, fontSize: 11, color: '#6366f1' }}>
           ⬡ LLM config → <strong>Setup tab</strong>
         </div>
       </aside>
@@ -120,7 +120,7 @@ export function Inspector() {
               </select>
             </div>
 
-            <div style={{ fontSize: 10, color: '#4a4a6a', padding: '4px 0 8px 0', lineHeight: 1.5 }}>
+            <div style={{ fontSize: 10, color: 'var(--n-4a4a6a)', padding: '4px 0 8px 0', lineHeight: 1.5 }}>
               LLM provider, model, temperature, and token limits are resolved at runtime
               by the ModelRouter via config.yaml — not set per agent.
             </div>
@@ -142,7 +142,7 @@ export function Inspector() {
                 <option value="confidence">confidence threshold</option>
               </select>
             </div>
-            <div style={{ fontSize: 10, color: '#4a4a6a', padding: '4px 0 8px 0', lineHeight: 1.5 }}>
+            <div style={{ fontSize: 10, color: 'var(--n-4a4a6a)', padding: '4px 0 8px 0', lineHeight: 1.5 }}>
               IntentSquad classifies incoming events before the Router. The IntentAgent
               enriches the context with a classified intent that the Router uses to route deterministically.
             </div>
@@ -194,7 +194,7 @@ export function Inspector() {
                 />
                 Parallel Squad Execution
               </label>
-              <div style={{ fontSize: 10, color: '#4a4a6a', lineHeight: 1.5, marginTop: 4 }}>
+              <div style={{ fontSize: 10, color: 'var(--n-4a4a6a)', lineHeight: 1.5, marginTop: 4 }}>
                 When enabled, connected squads run concurrently via execute_squads(parallel=True).
                 Use for independent or cross-cutting squads. Disable for squads that feed into each other.
               </div>

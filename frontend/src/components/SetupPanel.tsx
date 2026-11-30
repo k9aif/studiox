@@ -173,7 +173,7 @@ export function SetupPanel() {
         </div>
         <div className="intake-field">
           <label className="intake-label">
-            Model {loadingModels && <span style={{ color: '#64748b' }}>⟳</span>}
+            Model {loadingModels && <span style={{ color: 'var(--n-64748b)' }}>⟳</span>}
           </label>
           {models.length > 0 ? (
             <select className="intake-input" value={form.model}
@@ -219,7 +219,7 @@ export function SetupPanel() {
           placeholder={form.provider === 'watsonx' ? 'IBM Cloud IAM API key' : form.provider === 'anthropic' ? 'sk-ant-...' : 'leave blank for local LLM'}
           value={form.api_key} onChange={(e) => set('api_key', e.target.value)} />
         {form.provider === 'watsonx' && (
-          <div style={{ fontSize: 10, color: '#64748b', marginTop: 4 }}>
+          <div style={{ fontSize: 10, color: 'var(--n-64748b)', marginTop: 4 }}>
             IBM Cloud IAM API key — also add <code style={{ fontSize: 10 }}>?project_id=YOUR_PROJECT_ID</code> to the endpoint URL
           </div>
         )}
@@ -245,7 +245,7 @@ export function SetupPanel() {
         marginTop: 28, paddingTop: 20, borderTop: '1px solid var(--border)',
       }}>
         <div style={{ fontSize: 15, fontWeight: 600, marginBottom: 4, display: 'flex', alignItems: 'center', gap: 8 }}>
-          🛡 Granite Guardian <span style={{ fontSize: 10, fontWeight: 700, color: '#fff', background: '#8a3ffc', borderRadius: 4, padding: '2px 6px', letterSpacing: '0.04em' }}>MANDATORY</span>
+          🛡 Granite Guardian <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--n-ffffff)', background: '#8a3ffc', borderRadius: 4, padding: '2px 6px', letterSpacing: '0.04em' }}>MANDATORY</span>
         </div>
         <div style={{ fontSize: 12, color: 'var(--text-muted)', marginBottom: 14 }}>
           Every file staged in Intake — BPMN, spec/blueprint, eval plan, or Process Studio document — is screened
@@ -273,7 +273,7 @@ export function SetupPanel() {
         </div>
       </div>
 
-      <div style={{ marginTop: 16, fontSize: 11, color: '#475569' }}>
+      <div style={{ marginTop: 16, fontSize: 11, color: 'var(--n-475569)' }}>
         ⚠ LLM config is session-only — clears on page refresh
       </div>
       <div style={{ marginTop: 6, fontSize: 11, color: '#ffd166' }}>

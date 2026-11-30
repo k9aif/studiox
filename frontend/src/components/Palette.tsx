@@ -10,7 +10,7 @@ import { AGENT_FRAMEWORKS, frameworkOf, withFramework } from '../agentFrameworks
 const COMPONENT_COLORS: Record<string, string> = {
   intent_squad: '#06b6d4',
   router: '#6366f1', orchestrator: '#8b5cf6', hil_orchestrator: '#14b8a6', hil_gate: '#14b8a6', squad: '#0ea5e9',
-  agent: '#10b981', validation_loop: '#f59e0b', critic_actor: '#ef4444', guard: '#64748b',
+  agent: '#10b981', validation_loop: '#f59e0b', critic_actor: '#ef4444', guard: 'var(--n-64748b)',
   // Adapters — muted tones to signal "deterministic / non-agentic"
   messaging_adapter: '#8a5a1a',
   workflow_adapter: '#92764a', process_adapter: '#3d7a8a', api_adapter: '#3d5a8a',
@@ -97,12 +97,12 @@ function SharedApplications() {
     <div className="palette-templates" style={{ paddingTop: 12 }}>
       <div className="palette-project-label">K9-AIF applications</div>
       {items.length === 0 && (
-        <div style={{ fontSize: 11, color: '#8892a4', lineHeight: 1.5 }}>
+        <div style={{ fontSize: 11, color: 'var(--n-8892a4)', lineHeight: 1.5 }}>
           None yet. Import one from Intake → Import K9-AIF Project.
         </div>
       )}
       {locked && items.length > 0 && (
-        <div style={{ fontSize: 11, color: '#8892a4', marginBottom: 6, lineHeight: 1.5 }}>
+        <div style={{ fontSize: 11, color: 'var(--n-8892a4)', marginBottom: 6, lineHeight: 1.5 }}>
           A project is loaded. Click <strong>Clear</strong> first to open one.
         </div>
       )}
@@ -120,11 +120,11 @@ function SharedApplications() {
             }}
           >
             <div style={{ fontWeight: 600, color: '#14b8a6' }}>{busy === it.id ? '⟳ ' : ''}{it.name}</div>
-            <div style={{ color: '#8892a4', fontSize: 11 }}>
+            <div style={{ color: 'var(--n-8892a4)', fontSize: 11 }}>
               {it.repo}{it.commit_short ? ` @ ${it.commit_short}` : ''}
             </div>
             {it.counts && (
-              <div style={{ color: '#8892a4', fontSize: 11 }}>
+              <div style={{ color: 'var(--n-8892a4)', fontSize: 11 }}>
                 {it.counts.orchestrators} orch · {it.counts.squads} squads · {it.counts.agents} agents · {it.counts.gates} gates
               </div>
             )}
@@ -223,7 +223,7 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
         { type: 'agent',           label: 'Agent',           abbClass: 'BaseAgent',             color: '#10b981', description: 'One-shot BaseAgent' },
         { type: 'validation_loop', label: 'Validation Loop', abbClass: 'K9ValidationLoopAgent', color: '#f59e0b', description: 'Iterative reasoning loop' },
         { type: 'critic_actor',    label: 'Critic-Actor',    abbClass: 'K9CriticActorAgent',    color: '#ef4444', description: 'Generate-critique-refine' },
-        { type: 'guard',           label: 'Guard',           abbClass: 'BaseGovernance',        color: '#64748b', description: 'Governance / zero-trust' },
+        { type: 'guard',           label: 'Guard',           abbClass: 'BaseGovernance',        color: 'var(--n-64748b)', description: 'Governance / zero-trust' },
         { type: 'hil_orchestrator', label: 'HIL Orchestrator', abbClass: 'BaseHILOrchestrator', color: '#14b8a6', description: 'Event-driven HIL orchestrator', singleton: true },
       ]));
   }, []);
@@ -238,7 +238,7 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
 
     const kafkaId = 'system-kafka';
     addNode({ id: kafkaId, type: 'k9node', position: { x: cx + 160, y: 60 },
-      data: { label: 'Message Bus', componentType: 'system' as ComponentType, color: '#334155', abbClass: 'Apache Kafka', description: 'Event streaming backbone', system: true } });
+      data: { label: 'Message Bus', componentType: 'system' as ComponentType, color: 'var(--n-334155)', abbClass: 'Apache Kafka', description: 'Event streaming backbone', system: true } });
     onConnect({ source: routerId, target: kafkaId, sourceHandle: 's-right', targetHandle: 't-left' });
 
     // Track orchestrator name → node ID so adapters can wire to the right parent
@@ -445,16 +445,16 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
                 <div
                   key={c.type}
                   className={`palette-item ${isValidNext ? '' : 'palette-item-dimmed'} ${validNextTypes && isValidNext ? 'palette-item-highlighted' : ''}`}
-                  style={{ borderLeft: `3px solid ${isValidNext ? c.color : '#2a2a35'}` }}
+                  style={{ borderLeft: `3px solid ${isValidNext ? c.color : 'var(--n-2a2a35)'}` }}
                   draggable={isValidNext}
                   onDragStart={(e) => isValidNext && onDragStart(e, c)}
                   title={isValidNext ? c.description : `Cannot connect here — ${selectedType} only connects to: ${VALID_NEXT_LABEL[selectedType ?? 'router']}`}
                 >
-                  <span className="palette-icon" style={{ color: isValidNext ? c.color : '#3a3a4a' }}>
+                  <span className="palette-icon" style={{ color: isValidNext ? c.color : 'var(--n-3a3a4a)' }}>
                     {ICONS[c.type] ?? '◉'}
                   </span>
                   <div className="palette-item-text">
-                    <div className="palette-label" style={{ color: isValidNext ? '' : '#3a3a4a' }}>{c.label}</div>
+                    <div className="palette-label" style={{ color: isValidNext ? '' : 'var(--n-3a3a4a)' }}>{c.label}</div>
                     <div className="palette-class">{c.abbClass}</div>
                   </div>
                   {validNextTypes && isValidNext && (
@@ -470,10 +470,10 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
           </div>
 
           {/* ── Integration Adapters ───────────────────── */}
-          <div style={{ margin: '10px 0 0', borderTop: '1px solid #1e2535' }} />
-          <div className="palette-section-title" style={{ marginTop: 10, color: '#94a3b8' }}>
+          <div style={{ margin: '10px 0 0', borderTop: '1px solid var(--n-1e2535)' }} />
+          <div className="palette-section-title" style={{ marginTop: 10, color: 'var(--n-94a3b8)' }}>
             Integration Adapters
-            <span style={{ fontSize: 9, color: '#475569', marginLeft: 6, fontWeight: 400 }}>Deterministic / Non-Agentic</span>
+            <span style={{ fontSize: 9, color: 'var(--n-475569)', marginLeft: 6, fontWeight: 400 }}>Deterministic / Non-Agentic</span>
             <span className="palette-hint-icon" tabIndex={-1}>
               ⓘ
               <span className="palette-hint-tooltip">
@@ -490,16 +490,16 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
                 <div
                   key={a.type}
                   className={`palette-item ${isValidNext ? '' : 'palette-item-dimmed'} ${validNextTypes && isValidNext ? 'palette-item-highlighted' : ''}`}
-                  style={{ borderLeft: `3px solid ${isValidNext ? a.color : '#2a2a35'}`, opacity: isValidNext ? 1 : 0.4 }}
+                  style={{ borderLeft: `3px solid ${isValidNext ? a.color : 'var(--n-2a2a35)'}`, opacity: isValidNext ? 1 : 0.4 }}
                   draggable={isValidNext}
                   onDragStart={(e) => isValidNext && onDragStart(e, a as PaletteComponent)}
                   title={isValidNext ? a.description : 'Adapters connect from Router or Orchestrator only'}
                 >
-                  <span className="palette-icon" style={{ color: isValidNext ? a.color : '#3a3a4a' }}>
+                  <span className="palette-icon" style={{ color: isValidNext ? a.color : 'var(--n-3a3a4a)' }}>
                     {ICONS[a.type] ?? '⊙'}
                   </span>
                   <div className="palette-item-text">
-                    <div className="palette-label" style={{ color: isValidNext ? '' : '#3a3a4a' }}>{a.label}</div>
+                    <div className="palette-label" style={{ color: isValidNext ? '' : 'var(--n-3a3a4a)' }}>{a.label}</div>
                     <div className="palette-class">{a.abbClass}</div>
                   </div>
                   {validNextTypes && isValidNext && (
@@ -514,7 +514,7 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
           </div>
 
           {/* ── Static reference diagrams at the bottom ─ */}
-          <div style={{ margin: '12px 0 0', borderTop: '1px solid #1e2535' }} />
+          <div style={{ margin: '12px 0 0', borderTop: '1px solid var(--n-1e2535)' }} />
           <div className="palette-section-title" style={{ marginTop: 10 }}>
             K9-AIF Hierarchy
             <span className="palette-hint-icon" tabIndex={-1}>
@@ -528,7 +528,7 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
             </span>
           </div>
           <div className="palette-hierarchy">
-            <div className="hier-line" style={{ color: COMPONENT_COLORS.intent_squad }}>⊕ Intent Orchestrator <span style={{ color: '#4a4a6a', fontSize: 9 }}>optional</span></div>
+            <div className="hier-line" style={{ color: COMPONENT_COLORS.intent_squad }}>⊕ Intent Orchestrator <span style={{ color: 'var(--n-4a4a6a)', fontSize: 9 }}>optional</span></div>
             <div className="hier-line hier-indent" style={{ color: COMPONENT_COLORS.squad }}>└ ◫ IntentSquad</div>
             <div className="hier-line hier-indent-2" style={{ color: COMPONENT_COLORS.agent }}>└ ◉ K9IntentAgent</div>
             <div className="hier-line" style={{ color: COMPONENT_COLORS.router }}>⇄ Router</div>
@@ -549,8 +549,8 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
             </span>
           </div>
           <div className="palette-hierarchy">
-            <div className="hier-line" style={{ color: '#475569' }}>┄┄ Kafka HIL topic ┄┄</div>
-            <div className="hier-line hier-indent" style={{ color: COMPONENT_COLORS.hil_orchestrator }}>◇ HIL Orchestrator <span style={{ color: '#4a4a6a', fontSize: 9 }}>event-driven</span></div>
+            <div className="hier-line" style={{ color: 'var(--n-475569)' }}>┄┄ Kafka HIL topic ┄┄</div>
+            <div className="hier-line hier-indent" style={{ color: COMPONENT_COLORS.hil_orchestrator }}>◇ HIL Orchestrator <span style={{ color: 'var(--n-4a4a6a)', fontSize: 9 }}>event-driven</span></div>
             <div className="hier-line hier-indent-2" style={{ color: COMPONENT_COLORS.squad }}>└ ◫ HILSquad</div>
             <div className="hier-line hier-indent-3" style={{ color: COMPONENT_COLORS.agent }}>└ ◉ HILAgent</div>
           </div>
@@ -567,7 +567,7 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
           <div className="palette-templates" style={{ paddingTop: 12 }}>
             <div className="palette-project-label">Start from template</div>
             {Boolean(project.project_name?.trim()) && (
-              <div style={{ fontSize: 11, color: '#8892a4', marginBottom: 6, lineHeight: 1.5 }}>
+              <div style={{ fontSize: 11, color: 'var(--n-8892a4)', marginBottom: 6, lineHeight: 1.5 }}>
                 A project is loaded. Click <strong>Clear</strong> first to pick a different template.
               </div>
             )}
@@ -628,13 +628,13 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
 
           <div className="palette-platforms">
             <div className="palette-project-label">Platforms &amp; Frameworks</div>
-            <div style={{ fontSize: 11, color: '#94a3b8', marginBottom: 4, marginTop: 8 }}>
+            <div style={{ fontSize: 11, color: 'var(--n-94a3b8)', marginBottom: 4, marginTop: 8 }}>
               Pick current products in use — solution aligns with your stack
             </div>
             {/* IBM watsonx */}
             <button onClick={() => toggleSection('watsonx')} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 0', marginTop: 8 }}>
               <span className="platform-group-label" style={{ color: '#4589ff', margin: 0 }}>IBM watsonx</span>
-              <span style={{ color: '#475569', fontSize: 10 }}>{expandedSections['watsonx'] ? '▲' : '▼'}</span>
+              <span style={{ color: 'var(--n-475569)', fontSize: 10 }}>{expandedSections['watsonx'] ? '▲' : '▼'}</span>
             </button>
             {expandedSections['watsonx'] && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4, paddingLeft: 4 }}>
@@ -646,7 +646,7 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
                 ] as const).map((p) => {
                   const active = project.platforms.includes(p.id);
                   return (
-                    <label key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? '#8892a4' : '#64748b' }}>
+                    <label key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? 'var(--n-8892a4)' : 'var(--n-64748b)' }}>
                       <input type="checkbox" checked={active} onChange={() => setProject({ ...project, platforms: active ? project.platforms.filter((x) => x !== p.id) : [...project.platforms, p.id] })} style={{ accentColor: '#4589ff', cursor: 'pointer' }} />
                       {p.label}
                     </label>
@@ -658,14 +658,14 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
             {/* Agent Frameworks */}
             <button onClick={() => toggleSection('frameworks')} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 0', marginTop: 8 }}>
               <span className="platform-group-label" style={{ color: '#4a9660', margin: 0 }}>Agent Frameworks</span>
-              <span style={{ color: '#475569', fontSize: 10 }}>{expandedSections['frameworks'] ? '▲' : '▼'}</span>
+              <span style={{ color: 'var(--n-475569)', fontSize: 10 }}>{expandedSections['frameworks'] ? '▲' : '▼'}</span>
             </button>
             {expandedSections['frameworks'] && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4, paddingLeft: 4 }}>
                 {AGENT_FRAMEWORKS.map((f) => {
                   const active = frameworkOf(project) === f.id;
                   return (
-                    <label key={f.id} title={f.adapter ? `Generates ${f.adapter}` : 'Native K9-AIF squads'} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? '#cbd5e1' : '#64748b' }}>
+                    <label key={f.id} title={f.adapter ? `Generates ${f.adapter}` : 'Native K9-AIF squads'} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? 'var(--n-cbd5e1)' : 'var(--n-64748b)' }}>
                       <input type="radio" name="agent-framework" checked={active} onChange={() => setProject(withFramework(project, f.id))} style={{ accentColor: f.color, cursor: 'pointer' }} />
                       {f.label}
                     </label>
@@ -676,14 +676,14 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
           {/* Messaging */}
             <button onClick={() => toggleSection('messaging')} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 0', marginTop: 8 }}>
               <span className="platform-group-label" style={{ color: '#8b5cf6', margin: 0 }}>Messaging / Event Bus</span>
-              <span style={{ color: '#475569', fontSize: 10 }}>{expandedSections['messaging'] ? '▲' : '▼'}</span>
+              <span style={{ color: 'var(--n-475569)', fontSize: 10 }}>{expandedSections['messaging'] ? '▲' : '▼'}</span>
             </button>
             {expandedSections['messaging'] && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4, paddingLeft: 4 }}>
                 {(['Apache Kafka', 'IBM MQ', 'IBM Event Streams', 'AWS SQS', 'Azure Service Bus', 'Redpanda', 'None'] as const).map((item) => {
                   const active = (project.messaging_list ?? []).includes(item);
                   return (
-                    <label key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? '#8892a4' : '#64748b' }}>
+                    <label key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? 'var(--n-8892a4)' : 'var(--n-64748b)' }}>
                       <input type="checkbox" checked={active} onChange={() => {
                         const list: string[] = project.messaging_list ?? [];
                         setProject({ ...project, messaging_list: active ? list.filter((x) => x !== item) : [...list, item] });
@@ -698,14 +698,14 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
           {/* Database */}
             <button onClick={() => toggleSection('database')} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 0', marginTop: 8 }}>
               <span className="platform-group-label" style={{ color: '#f59e0b', margin: 0 }}>Database</span>
-              <span style={{ color: '#475569', fontSize: 10 }}>{expandedSections['database'] ? '▲' : '▼'}</span>
+              <span style={{ color: 'var(--n-475569)', fontSize: 10 }}>{expandedSections['database'] ? '▲' : '▼'}</span>
             </button>
             {expandedSections['database'] && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4, paddingLeft: 4 }}>
                 {(['PostgreSQL', 'SQLite', 'MongoDB', 'IBM Db2', 'Oracle', 'MS SQL Server', 'None'] as const).map((item) => {
                   const active = (project.database_list ?? []).includes(item);
                   return (
-                    <label key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? '#8892a4' : '#64748b' }}>
+                    <label key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? 'var(--n-8892a4)' : 'var(--n-64748b)' }}>
                       <input type="checkbox" checked={active} onChange={() => {
                         const list: string[] = project.database_list ?? [];
                         setProject({ ...project, database_list: active ? list.filter((x) => x !== item) : [...list, item] });
@@ -720,14 +720,14 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
           {/* Object Storage */}
             <button onClick={() => toggleSection('objectStorage')} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 0', marginTop: 8 }}>
               <span className="platform-group-label" style={{ color: '#8b5cf6', margin: 0 }}>Object Storage</span>
-              <span style={{ color: '#475569', fontSize: 10 }}>{expandedSections['objectStorage'] ? '▲' : '▼'}</span>
+              <span style={{ color: 'var(--n-475569)', fontSize: 10 }}>{expandedSections['objectStorage'] ? '▲' : '▼'}</span>
             </button>
             {expandedSections['objectStorage'] && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4, paddingLeft: 4 }}>
                 {(['S3 / MinIO', 'IBM Cloud Object Storage', 'Local Filesystem', 'None'] as const).map((item) => {
                   const active = (project.object_storage_list ?? []).includes(item);
                   return (
-                    <label key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? '#8892a4' : '#64748b' }}>
+                    <label key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? 'var(--n-8892a4)' : 'var(--n-64748b)' }}>
                       <input type="checkbox" checked={active} onChange={() => {
                         const list: string[] = project.object_storage_list ?? [];
                         setProject({ ...project, object_storage_list: active ? list.filter((x) => x !== item) : [...list, item] });
@@ -742,17 +742,17 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
           {/* Docling / OCR */}
             <button onClick={() => toggleSection('docling')} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 0', marginTop: 8 }}>
               <span className="platform-group-label" style={{ color: '#ec4899', margin: 0 }}>Docling / OCR</span>
-              <span style={{ color: '#475569', fontSize: 10 }}>{expandedSections['docling'] ? '▲' : '▼'}</span>
+              <span style={{ color: 'var(--n-475569)', fontSize: 10 }}>{expandedSections['docling'] ? '▲' : '▼'}</span>
             </button>
             {expandedSections['docling'] && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4, paddingLeft: 4 }}>
-                <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: project.docling_enabled ? '#8892a4' : '#64748b' }}>
+                <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: project.docling_enabled ? 'var(--n-8892a4)' : 'var(--n-64748b)' }}>
                   <input type="checkbox" checked={project.docling_enabled ?? false} onChange={() => {
                     setProject({ ...project, docling_enabled: !(project.docling_enabled ?? false) });
                   }} style={{ accentColor: '#ec4899', cursor: 'pointer' }} />
                   Enable Docling document normalization
                 </label>
-                <span style={{ fontSize: 10, color: '#94a3b8', paddingLeft: 4 }}>
+                <span style={{ fontSize: 10, color: 'var(--n-94a3b8)', paddingLeft: 4 }}>
                   Converts PDF, DOCX, images to .md before agents process them.
                   Requires a Docling server endpoint and an S3 output bucket.
                 </span>
@@ -762,14 +762,14 @@ export function Palette({ onDragStart, onSwitchToCanvas }: PaletteProps) {
           {/* Deployment Target */}
             <button onClick={() => toggleSection('deployment')} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', width: '100%', background: 'none', border: 'none', cursor: 'pointer', padding: '6px 0', marginTop: 8 }}>
               <span className="platform-group-label" style={{ color: '#10b981', margin: 0 }}>Deployment Target</span>
-              <span style={{ color: '#475569', fontSize: 10 }}>{expandedSections['deployment'] ? '▲' : '▼'}</span>
+              <span style={{ color: 'var(--n-475569)', fontSize: 10 }}>{expandedSections['deployment'] ? '▲' : '▼'}</span>
             </button>
             {expandedSections['deployment'] && (
               <div style={{ display: 'flex', flexDirection: 'column', gap: 6, marginTop: 4, paddingLeft: 4 }}>
                 {(['On-Premises', 'IBM Cloud', 'AWS', 'Microsoft Azure', 'Google Cloud', 'Hybrid', 'Multi-Cloud'] as const).map((item) => {
                   const active = (project.deployment_list ?? []).includes(item);
                   return (
-                    <label key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? '#8892a4' : '#64748b' }}>
+                    <label key={item} style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 12, color: active ? 'var(--n-8892a4)' : 'var(--n-64748b)' }}>
                       <input type="checkbox" checked={active} onChange={() => {
                         const list: string[] = project.deployment_list ?? [];
                         setProject({ ...project, deployment_list: active ? list.filter((x) => x !== item) : [...list, item] });

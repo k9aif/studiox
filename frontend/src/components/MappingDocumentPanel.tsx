@@ -118,11 +118,11 @@ const HIL_SYNTHETIC_ROW: Row = {
 
 const thStyle: CSSProperties = {
   textAlign: 'left', padding: '8px 10px', fontSize: 10, fontWeight: 700,
-  letterSpacing: '0.06em', textTransform: 'uppercase', color: '#8892a4',
+  letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--n-8892a4)',
   borderBottom: '1px solid var(--border)', borderRight: '1px solid var(--border)', whiteSpace: 'nowrap',
 };
 const tdStyle: CSSProperties = {
-  padding: '7px 10px', fontSize: 12, color: '#c9cadb', borderBottom: '1px solid var(--border-hover)',
+  padding: '7px 10px', fontSize: 12, color: 'var(--n-c9cadb)', borderBottom: '1px solid var(--border-hover)',
   borderRight: '1px solid var(--border-hover)', verticalAlign: 'top',
 };
 // HITL text is genuinely long (a full sentence per zone) — word-wrap keeps
@@ -135,12 +135,12 @@ const tdStyle: CSSProperties = {
 // cut-off value. Wide enough for the longest generated names to sit unclipped.
 const nameInputStyle: CSSProperties = {
   background: 'transparent', border: '1px solid transparent', borderRadius: 4,
-  color: '#c9cadb', fontSize: 12, padding: '3px 5px', width: '100%', minWidth: 260,
+  color: 'var(--n-c9cadb)', fontSize: 12, padding: '3px 5px', width: '100%', minWidth: 260,
 };
 const secondaryBtnStyle: CSSProperties = {
   padding: '7px 13px', fontSize: 12, fontWeight: 600, letterSpacing: '0.2px',
   background: 'rgba(99,102,241,0.08)', border: '1px solid var(--border)', borderRadius: 6,
-  color: '#c9cadb', cursor: 'pointer', display: 'inline-flex', alignItems: 'center',
+  color: 'var(--n-c9cadb)', cursor: 'pointer', display: 'inline-flex', alignItems: 'center',
 };
 // Was truncated with an ellipsis + hover tooltip — Ravi: "people would not
 // understand ... can't read the rest." A hover-only affordance isn't
@@ -148,7 +148,7 @@ const secondaryBtnStyle: CSSProperties = {
 // Word-wrap instead, with a wider column so it wraps to a readable few
 // lines rather than the original untruncated version's 8-10.
 const wrapCellStyle = (width: number): CSSProperties => ({
-  ...tdStyle, fontSize: 11, color: '#8892a4', width, minWidth: width,
+  ...tdStyle, fontSize: 11, color: 'var(--n-8892a4)', width, minWidth: width,
   whiteSpace: 'normal', wordBreak: 'break-word',
 });
 // Element is the same long free-text problem as HITL above, but it's
@@ -179,7 +179,7 @@ export function MappingDocumentPanel({ onConfirm }: { onConfirm?: () => void }) 
     const hasCanvasWithoutTraceability = nodes.length > 0;
     return (
       <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 36 }}>
-        <div style={{ maxWidth: 480, textAlign: 'center', color: '#5b5b78', fontSize: 13, lineHeight: 1.7 }}>
+        <div style={{ maxWidth: 480, textAlign: 'center', color: 'var(--n-5b5b78)', fontSize: 13, lineHeight: 1.7 }}>
           {hasCanvasWithoutTraceability ? (
             <>
               This project was built from a manual entry or a generic spec doc, which doesn't carry the
@@ -344,10 +344,10 @@ export function MappingDocumentPanel({ onConfirm }: { onConfirm?: () => void }) 
     <div style={{ flex: 1, minHeight: 0, overflow: 'auto', padding: '20px 28px', display: 'flex', flexDirection: 'column', gap: 14 }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
         <div>
-          <div style={{ fontSize: 15, fontWeight: 700, color: '#e2e2f0', marginBottom: 4 }}>
+          <div style={{ fontSize: 15, fontWeight: 700, color: 'var(--n-e2e2f0)', marginBottom: 4 }}>
             Process → Implementation Traceability Matrix
           </div>
-          <div style={{ fontSize: 12, color: '#8892a4' }}>
+          <div style={{ fontSize: 12, color: 'var(--n-8892a4)' }}>
             {mappingDocumentConfirmed
               ? 'Confirmed — this is what the current canvas was built from. Edit and re-confirm to rebuild it.'
               : 'Review or edit below — inline, or edit offline: export to CSV, edit in a spreadsheet, re-upload — then confirm to build the canvas. Nothing downstream is generated until you confirm.'}
@@ -371,10 +371,10 @@ export function MappingDocumentPanel({ onConfirm }: { onConfirm?: () => void }) 
         {(['orchestrators', 'squads', 'agents', 'adapters'] as const).map((k) => (
           <div key={k} style={{
             background: 'rgba(99,102,241,0.06)', border: '1px solid var(--border)', borderRadius: 6,
-            padding: '6px 12px', fontSize: 12, color: '#c9cadb',
+            padding: '6px 12px', fontSize: 12, color: 'var(--n-c9cadb)',
           }}>
-            <span style={{ fontWeight: 700, color: '#e2e2f0' }}>{counts[k] ?? 0}</span>{' '}
-            <span style={{ color: '#8892a4', textTransform: 'capitalize' }}>{k}</span>
+            <span style={{ fontWeight: 700, color: 'var(--n-e2e2f0)' }}>{counts[k] ?? 0}</span>{' '}
+            <span style={{ color: 'var(--n-8892a4)', textTransform: 'capitalize' }}>{k}</span>
           </div>
         ))}
       </div>
@@ -384,17 +384,17 @@ export function MappingDocumentPanel({ onConfirm }: { onConfirm?: () => void }) 
           background: 'rgba(99,102,241,0.05)', border: '1px solid var(--border)', borderRadius: 8,
           padding: '12px 16px', display: 'flex', flexDirection: 'column', gap: 8,
         }}>
-          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#8892a4' }}>
+          <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: 'var(--n-8892a4)' }}>
             Governance &amp; Zero Trust — applies to every row below, stated once here
           </div>
           {notes.zero_trust && (
-            <div style={{ fontSize: 12, color: '#c9cadb', lineHeight: 1.5 }}>
-              <span style={{ fontWeight: 700, color: '#e2e2f0' }}>Zero Trust: </span>{notes.zero_trust}
+            <div style={{ fontSize: 12, color: 'var(--n-c9cadb)', lineHeight: 1.5 }}>
+              <span style={{ fontWeight: 700, color: 'var(--n-e2e2f0)' }}>Zero Trust: </span>{notes.zero_trust}
             </div>
           )}
           {notes.governance && (
-            <div style={{ fontSize: 12, color: '#c9cadb', lineHeight: 1.5 }}>
-              <span style={{ fontWeight: 700, color: '#e2e2f0' }}>Governance: </span>{notes.governance}
+            <div style={{ fontSize: 12, color: 'var(--n-c9cadb)', lineHeight: 1.5 }}>
+              <span style={{ fontWeight: 700, color: 'var(--n-e2e2f0)' }}>Governance: </span>{notes.governance}
             </div>
           )}
         </div>
@@ -419,7 +419,7 @@ export function MappingDocumentPanel({ onConfirm }: { onConfirm?: () => void }) 
           <tbody>
             {rows.map((r, idx) => (
               <tr key={`${r.process_id}-${r.component}`}>
-                <td style={{ ...tdStyle, fontFamily: 'monospace', color: '#6b6b8a' }}>{r.process_id ?? '—'}</td>
+                <td style={{ ...tdStyle, fontFamily: 'monospace', color: 'var(--n-6b6b8a)' }}>{r.process_id ?? '—'}</td>
                 <td style={elementCellStyle}>{r.process_element}</td>
                 <td style={tdStyle}>
                   {r.zone ? (
@@ -437,36 +437,36 @@ export function MappingDocumentPanel({ onConfirm }: { onConfirm?: () => void }) 
                         updateRow(idx, patch);
                       }}
                       style={{
-                        background: '#1e1e2e', color: ZONE_COLORS[r.zone] ?? '#c9cadb',
+                        background: 'var(--n-1e1e2e)', color: ZONE_COLORS[r.zone] ?? 'var(--n-c9cadb)',
                         border: `1px solid ${ZONE_COLORS[r.zone] ?? 'var(--border)'}66`,
                         borderRadius: 4, fontSize: 11, padding: '2px 4px', fontWeight: 600,
                       }}
                     >
                       {ZONE_OPTIONS.map((z) => <option key={z} value={z}>{z}</option>)}
                     </select>
-                  ) : <span style={{ color: '#5b5b78' }}>—</span>}
+                  ) : <span style={{ color: 'var(--n-5b5b78)' }}>—</span>}
                 </td>
                 <td style={tdStyle}>
                   {r.orchestrator != null ? (
                     <input value={r.orchestrator} onChange={(e) => updateRow(idx, { orchestrator: e.target.value })} style={nameInputStyle} />
-                  ) : <span style={{ color: '#5b5b78' }}>—</span>}
+                  ) : <span style={{ color: 'var(--n-5b5b78)' }}>—</span>}
                 </td>
                 <td style={tdStyle}>
                   {r.squad != null ? (
                     <input value={r.squad} onChange={(e) => updateRow(idx, { squad: e.target.value })} style={nameInputStyle} />
-                  ) : <span style={{ color: '#5b5b78' }}>—</span>}
+                  ) : <span style={{ color: 'var(--n-5b5b78)' }}>—</span>}
                 </td>
                 <td style={tdStyle}>
                   <input
                     value={r.component}
                     onChange={(e) => updateRow(idx, { component: e.target.value })}
-                    style={{ ...nameInputStyle, fontWeight: 600, color: '#e2e2f0' }}
+                    style={{ ...nameInputStyle, fontWeight: 600, color: 'var(--n-e2e2f0)' }}
                   />
                 </td>
                 <td style={wrapCellStyle(200)} title="Derived from Zone — change Zone to change this, it isn't an independent choice.">
                   <span style={{
-                    color: r.component_kind === 'agent' ? '#c9cadb'
-                      : r.component_kind === 'hil_orchestrator' ? '#14b8a6' : '#5b5b78',
+                    color: r.component_kind === 'agent' ? 'var(--n-c9cadb)'
+                      : r.component_kind === 'hil_orchestrator' ? '#14b8a6' : 'var(--n-5b5b78)',
                     fontSize: 11,
                   }}>
                     {r.agent_base_type}
@@ -487,7 +487,7 @@ export function MappingDocumentPanel({ onConfirm }: { onConfirm?: () => void }) 
           disabled={building}
           style={{
             padding: '9px 18px', fontSize: 13, fontWeight: 700, letterSpacing: '0.3px',
-            background: '#6366f1', border: 'none', borderRadius: 6, color: '#fff',
+            background: '#6366f1', border: 'none', borderRadius: 6, color: 'var(--n-ffffff)',
             cursor: building ? 'default' : 'pointer', opacity: building ? 0.7 : 1,
           }}
         >
