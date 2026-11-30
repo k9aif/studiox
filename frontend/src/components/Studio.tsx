@@ -471,8 +471,6 @@ export function Studio() {
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 11,
               background: 'rgba(16,185,129,0.08)', border: '1px solid #065f46',
               borderRadius: 5, padding: '3px 6px 3px 10px', color: '#10b981' }}>
-              <span style={{ opacity: 0.7 }}>{llmConfig.provider}</span>
-              <span style={{ color: 'var(--n-475569)' }}>·</span>
               {availableModels.length > 0 ? (
                 <select
                   value={llmConfig.model}
