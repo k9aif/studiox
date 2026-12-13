@@ -26,7 +26,7 @@ from backend.api.routes import router as api_router
 app = FastAPI(
     title="k9x_studio",
     description="K9-AIF Visual Architecture Builder",
-    version="0.1.0",
+    version="1.0.0",
 )
 
 app.add_middleware(

@@ -6,6 +6,13 @@ K9X Studio turns the process you already have (a BPMN diagram, a process specifi
 
 Try it live: [studio.k9x.ai](https://studio.k9x.ai)
 
+## Release status (1.0.0)
+
+1.0.0 is the first stable release; the 0.x releases were labelled Beta. Stable means: the specification format
+Studio reads and the layout of the scaffold it generates change only by addition on 1.x, and a breaking change
+needs 2.0. No behaviour changed from 0.6.2 to 1.0.0: the
+release marks the end of Beta.
+
 ---
 
 ## Installation

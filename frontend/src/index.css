@@ -269,10 +269,6 @@ html, body, #root {
 .logo-k9 { font-size: 16px; font-weight: 800; background: linear-gradient(135deg, #6366f1, #a78bfa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; text-decoration: none; cursor: pointer; }
 .logo-k9:hover { opacity: 0.8; }
 .logo-studio { font-size: 13px; font-weight: 300; color: var(--n-6666aa); }
-/* Ravi: "output what we have is good enough. this is Beta version...
-   K9X Studio (Beta)" — matches Process Studio's own "Process Studio
-   Beta (1.81)" header convention. */
-.header-beta-tag { font-size: 10px; font-weight: 600; color: var(--n-8892a4); margin-left: -4px; }
 
 /* Ravi: "wire to this under the hood. and display on studio top line to
    indicate guardian is live." — mandatory-safety-screen status, visible on

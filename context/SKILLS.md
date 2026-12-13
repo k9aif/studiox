@@ -1807,3 +1807,28 @@ def test_ticket_ids_filter():
 ```
 
 Pattern for more: `k9_aif_abb/tests/test_filters_1_32.py`.
+
+---
+
+## Skill 18 — Document an application's agents: the Agent Catalog
+
+Every application built on K9-AIF lists its agents in an **Agent Catalog**: one table, one row per agent. It is the
+agent equivalent of a use-case model's Actor Catalog. Readers (and reviewers) see in one place which agents exist, what
+each does, which model it calls and when it runs, without reading the squad YAML.
+
+| Agent | Squad | What it does | Model | Runs when | Extends |
+|---|---|---|---|---|---|
+| `ParseAgent` | `document_intake` | reads the document into text and tables | Granite Docling | every document | `DoclingParser` |
+| `ExtractAgent` | `document_intake` | extracts the fields as JSON | Granite Vision | every document | `BaseAgent` |
+| `VerifyAgent` | `document_intake` | transcribes the page for a second reading | Granite Vision | `when: {key: second_reading, eq: true}` | `BaseAgent` |
+
+Rules:
+
+1. **One row per agent class the squads name**; the squad YAML is the source. A new or removed agent changes the
+   catalog in the same commit.
+2. **"Runs when"** is the step's `when:` condition in plain words, or "every request".
+3. **"Model"** is what the agent reaches through `llm_invoke` (or an embedding/data contract), or "no model".
+4. **"Extends"** names the K9-AIF class; every agent extends one, which is why governance screens it by construction.
+5. Put it where readers look: the application's page (Architecture) or README, with an anchor to link to.
+
+Reference: the Docling + Granite example's Architecture tab (`k9-aif-examples/docling-granite`).

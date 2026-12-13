@@ -51,6 +51,26 @@ Event → K9EventRouter → known event_type → domain topic
 domain topic → Orchestrator → 1+ Squads → 1+ Agents → LLM
 ```
 
+**Messaging off: everything in one process (1.38.0).** When the Router, Orchestrators, Squads and Agents run
+in one process, Kafka between the Router and its Orchestrators adds a broker and nothing else. With
+`router.messaging: off` the workflow is driven by YAML: a route names the orchestrator for each `event_type`
+(`router.routes`, optional `router.default`, optionally in its own file via `router.file: router.yaml`), and
+`K9EventRouter.route()` calls it directly through `BaseRouter.deliver()`, returning its result. Register each
+orchestrator with `register_orchestrator(name, instance)` and call `check_routes()` at start-up. `messaging: on`
+(the default) is unchanged: events go to topics. Requests still enter through the Router (`admit()`), so the
+hierarchy holds either way. `messaging` covers only the Router → Orchestrator hop: a HIL orchestrator still
+publishes to the app's `hil.requests.<queue>` over its own bus, and `check_routes()` refuses to start one
+without a bus. Test: `tests/test_router_messaging_off.py`.
+
+**Messaging on: topics and start-up checks (1.39.0).** An event's topic is, in order, its route's `topic:` in the
+`router:` block (`router.yaml`), then `routing.table[event_type]` (config.yaml), then `router.default`'s `topic:`
+(`BaseRouter.topic_for`); none → `routing.intent_topic`. `router.yaml` stays optional: an app with only
+`routing.table` is unchanged. `K9EventRouter.__init__` runs `check_messaging()`: with messaging on, a declared route
+(or `router.default`) with no topic in either place, or declared routes and no `message_bus`, refuse to start.
+`K9EventRouter.route()` runs `check_routes()` once if the app never called it. k9_inspect **K9-RTR-001** finds a
+route with no topic, or a missing `router.file`, in the YAML before the app runs. Developer Guide 7.3. Tests:
+`tests/test_router_messaging_on_1_39.py`, `test_k9_inspect.py`.
+
 **Three-layer decoupling — never violate:** each layer *knows* only the layer
 directly below it — not just "doesn't import" it. Router references
 Orchestrators only, never Squads or Agents. **An Orchestrator knows only
@@ -475,6 +495,13 @@ plus `confidential` for a confidential request; none eligible →
 `NoEligibleModelError` (fail closed, not retried). Before 1.13 confidential
 was only +2; 1.13–1.20 fell back to every model when none was cleared.
 
+**Images (1.37.0).** `InferenceRequest.images` (data URLs or http(s) URLs) adds `vision` to the required
+capabilities, so only a catalog model marked `vision` is eligible; its backend must set `BaseLLM.supports_images`
+(`OpenAILLM`, `OllamaLLM`, `MockLLM`) or the call is refused (`ImageInputUnsupportedError`, not retried), never
+sent without its images. Governance screens text only: text inside an image is unscreened until the model's output
+(`gap.image_text_unscreened`). `DoclingParser` takes `pipeline: vlm` and pass-through `options`.
+Test: `tests/test_vision_inputs_1_37.py`.
+
 ## Everything is provisioned through factories
 
 Never instantiate directly in application code: `LLMFactory`,
@@ -749,11 +776,13 @@ Shield alone and is blocked with `text_normalize` on (`tests/test_filters_1_32.p
 
 ## Pre-Push Checklist
 
-- Every new `.py` file starts with the two-line header
-  `# SPDX-License-Identifier: Apache-2.0` / `# K9-AIF Framework`, before any
-  module docstring. Nearly universal in `k9_aif_abb/` but not enforced by
-  any hook — check new files by hand; a whole adapter package (CrewAI) went
-  missing it for a full release cycle before anyone noticed.
+- Every new `.py` file starts with the three-line header
+  `# SPDX-License-Identifier: Apache-2.0` / `# Copyright 2026 Ravi Natarajan` /
+  `# K9-AIF Framework`, before any module docstring. The copyright line keeps
+  the credit with a file copied on its own (Apache-2.0 section 4(c)); whole
+  copies carry `NOTICE` (section 4(d)). Enforced by
+  `tests/test_license_headers.py` (since 1.37.0; before, a whole adapter
+  package went a release cycle without the header).
 - No hardcoded IPs (`192.168.x.x` etc.) — env vars with localhost defaults:
   `"${POSTGRES_HOST:-localhost}"`, `"${OLLAMA_BASE_URL:-http://localhost:11434}"`
 - No credentials in `config.yaml` — secrets in `.env` (gitignored) only
@@ -766,6 +795,12 @@ Shield alone and is blocked with `text_normalize` on (`tests/test_filters_1_32.p
 - A new or removed `Base*` ABB, or a new OOB implementation, has its row in
   `CAPABILITIES.md` in the same commit (`test_capability_index.py` fails on a
   missing ABB or a class name that doesn't exist)
+- **README impact.** After a framework change, check whether `README.md` is affected and say so in the
+  commit or the summary ("README: updated X" or "README: no impact"). Change it only where the change makes
+  it wrong or incomplete for a reader: a release (the "What's new in <version>" heading and bullets must
+  name the version in `pyproject.toml`; README is the PyPI page), a new opt-in feature or config key a user
+  would look for, or a count or claim it states (inspection rules, Shield checks). An internal fix,
+  refactor or test changes nothing there; leave it alone. 1.32 to 1.36 shipped with "What's new in 1.31"; `tests/test_readme_whats_new.py` now fails when the heading and `pyproject.toml` disagree.
 - After any `k9_aif_abb/` change: `./generate_pdoc.sh` (the `./` matters —
   without it, pdoc silently documents whatever `k9-aif` is pip-installed in
   `.venv` instead of the local tree) and commit `docs/pydocs/` in the same

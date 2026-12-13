@@ -432,7 +432,6 @@ export function Studio() {
           >←</button>
           <a className="logo-k9" href="https://k9x.ai" target="_blank" rel="noopener noreferrer">K9X</a>
           <span className="logo-studio">Studio</span>
-          <span className="header-beta-tag">(Beta)</span>
           {guardianEnabled ? (
             <span
               className={`header-guardian-tag ${guardianLive ? 'header-guardian-live' : 'header-guardian-off'}`}
