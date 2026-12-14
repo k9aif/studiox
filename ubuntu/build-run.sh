@@ -52,7 +52,7 @@ case "$cmd" in
   start)
     ENV_FILE="$PROJECT_DIR/.env"
     [[ -f "$ENV_FILE" ]] || { echo "Error: $ENV_FILE not found."; exit 1; }
-    sudo mkdir -p "$PROJECTS_HOST_DIR"
+    [ -d "$PROJECTS_HOST_DIR" ] || sudo mkdir -p "$PROJECTS_HOST_DIR"   # sudo only if missing
     echo "Starting $CONTAINER on port 8081 ..."
     sudo podman rm -f "$CONTAINER" 2>/dev/null || true
     sudo podman run -d \
